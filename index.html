@@ -303,33 +303,182 @@
           id: 'day1',
           dayLabel: 'Day 1',
           dateLabel: '12/19 週六',
-          summary: '抵達東京・JR 匯合・大塚 Check-in & 池袋美食',
+          summary: '抵達東京・日暮里或上野 JR 匯合・大塚 Check-in & 池袋文字燒',
+          startTransit: {
+            mode: 'walk',
+            distanceKm: 0.4,
+            totalMins: 5,
+            trainMins: 0,
+            walkMins: 5,
+            route: 'JR 大塚站出站後步行前往住宿基地辦理 Check-in'
+          },
           events: [
-            { slot: '下午1', title: '日暮里 OR 上野 JR 匯合，大塚 check in', detail: '搭乘京成 Skyliner 或 JR 轉乘山手線前往大塚站辦理入住放行李', mapQuery: 'JR大塚駅' },
-            { slot: '晚餐', title: '池袋，吃好的', detail: '從大塚搭山手線僅 1 站（2 分鐘）即達池袋商圈享用第一晚大餐', mapQuery: '池袋駅 グルメ' }
+            {
+              slot: '下午1',
+              title: '大約 14:00 日暮里 OR 上野 JR 匯合，大塚 check in',
+              detail: '搭乘京成 Skyliner 或 JR 轉乘山手線前往大塚站辦理入住放行李',
+              mapQuery: 'JR大塚駅',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 2.1,
+                totalMins: 9,
+                trainMins: 3,
+                walkMins: 6,
+                route: 'JR 山手線內回り（大塚 → 池袋，1 站）＋ 步行至餐廳'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '池袋，もんじゃ（文字燒）',
+              detail: '從大塚搭山手線僅 1 站（3 分鐘）即達池袋享用日式文字燒',
+              mapQuery: '池袋 もんじゃ焼き',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.8,
+                totalMins: 10,
+                trainMins: 0,
+                walkMins: 10,
+                route: '池袋東口／西口夜間商圈步行散步'
+              }
+            },
+            {
+              slot: '晚上',
+              title: '各種亂晃',
+              detail: '池袋夜間商圈自由散步、逛街採買（結束後搭 JR 山手線 1 站回大塚）',
+              mapQuery: '池袋駅'
+            }
           ]
         },
         {
           id: 'day2',
           dayLabel: 'Day 2',
           dateLabel: '12/20 週日',
-          summary: '小網神社、秋葉原女僕咖、逛鏡頭 XD、寶可夢中心 DX',
+          summary: '小網神社、八重洲壽司、KITTE 古生物展、秋葉原女僕咖、逛鏡頭 XD',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 9.5,
+            totalMins: 30,
+            trainMins: 22,
+            walkMins: 8,
+            route: 'JR 山手線外回り（大塚 → 秋葉原）轉 東京Metro日比谷線（秋葉原 → 人形町）'
+          },
           events: [
-            { slot: '早上2', title: '小網神社', detail: '人形町知名強運厄除・洗錢辨財天神社參拜', mapQuery: '小網神社' },
-            { slot: '午餐', title: '人形町今半', detail: '百年老字號頂級黑毛和牛壽喜燒', mapQuery: '人形町今半 本店' },
-            { slot: '下午1', title: '秋葉原女僕咖 & 逛鏡頭 XD', detail: '體驗秋葉原女僕咖啡廳文化，順道逛相機與鏡頭專賣店', mapQuery: '秋葉原駅' },
-            { slot: '晚餐', title: '拉麵', detail: '秋葉原／神田周邊人氣拉麵店', mapQuery: '秋葉原 ラーメン' },
-            { slot: '晚上', title: '萬世橋 / 神田；日本橋（寶可夢中心 DX）', detail: '紅磚萬世橋散步後前往日本橋高島屋 S.C. 東館 5F 寶可夢中心 Tokyo DX', mapQuery: 'ポケモンセンタートウキョーDX' }
+            {
+              slot: '早上2',
+              title: '10:00 小網神社（人形町站）',
+              detail: '人形町知名強運厄除・洗錢辨財天神社參拜',
+              mapQuery: '小網神社',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 1.6,
+                totalMins: 18,
+                trainMins: 0,
+                walkMins: 18,
+                route: '沿日本橋通向西南步行約 1.6 km 直達東京站八重洲口（比轉乘地鐵更順路）'
+              }
+            },
+            {
+              slot: '午餐',
+              title: '12:00 Sushi Hakata Matsumoto Yaesu 鮨 博多まつもと 八重洲店',
+              detail: '預約 12:00 享用精緻江戶前壽司午間套餐',
+              mapUrl: 'https://maps.app.goo.gl/69b21GHx7DHC11658?g_st=ac',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.6,
+                totalMins: 8,
+                trainMins: 0,
+                walkMins: 8,
+                route: '穿越東京車站東西自由通路至丸之內南口斜對面 KITTE'
+              }
+            },
+            {
+              slot: '下午1',
+              title: '11:00–18:00 丸之內古生物展覽（丸之內大樓斜對面 KITTE 商場 2–3 樓）',
+              detail: '位於東京車站丸之內南口斜對面 KITTE 商場 2–3 樓免費博物館與特展',
+              mapQuery: 'KITTE丸の内',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 2.5,
+                totalMins: 10,
+                trainMins: 4,
+                walkMins: 6,
+                route: 'JR 山手線或京濱東北線（東京 → 秋葉原，2 站）＋ 出站步行'
+              }
+            },
+            {
+              slot: '下午2',
+              title: '秋葉原 - 女僕咖；鏡頭',
+              detail: '體驗秋葉原女僕咖啡廳文化，並造訪三間精選相機與鏡頭專賣店',
+              extraLinks: [
+                { label: '地點 1', url: 'https://maps.app.goo.gl/69b21GHx7DHC11658?g_st=ac' },
+                { label: '地點 2', url: 'https://maps.app.goo.gl/EyjPoNF4LUWuSTGz6' },
+                { label: '地點 3', url: 'https://maps.app.goo.gl/RYxRUEeWJM1CVvPn8' }
+              ],
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.5,
+                totalMins: 6,
+                trainMins: 0,
+                walkMins: 6,
+                route: '秋葉原電器街／昭和通周邊步行前往拉麵店'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '拉麵',
+              detail: '秋葉原／神田周邊人氣拉麵店',
+              mapQuery: '秋葉原 ラーメン',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 2.4,
+                totalMins: 12,
+                trainMins: 6,
+                walkMins: 6,
+                route: '步行經萬世橋至神田站 → 轉 東京Metro銀座線（神田 → 日本橋／三越前）'
+              }
+            },
+            {
+              slot: '晚上',
+              title: '萬世橋 / 神田；日本橋（寶可夢中心 DX）',
+              detail: '紅磚萬世橋散步後前往日本橋高島屋 S.C. 東館 5F 寶可夢中心 Tokyo DX',
+              mapQuery: 'ポケモンセンタートウキョーDX'
+            }
           ]
         },
         {
           id: 'day3',
           dayLabel: 'Day 3',
           dateLabel: '12/21 週一',
-          summary: '東京迪士尼海洋 (9:00 - )',
+          summary: '迪士尼海洋 (9:00 - )',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 24.5,
+            totalMins: 57,
+            trainMins: 42,
+            walkMins: 15,
+            route: 'JR 山手線（大塚 → 東京）轉 JR 京葉線（東京 → 舞濱）再轉迪士尼度假區線'
+          },
           events: [
-            { slot: '全天', title: '東京迪士尼海洋 Tokyo DisneySea (9:00 - )', detail: '夢幻泉鄉 Fantasy Springs・冬季限定聖誕遊行與夜間水上匯演', mapQuery: '東京ディズニーシー' },
-            { slot: '晚餐', title: '超商美食夜宵', detail: '閉園返回大塚後在超商採買炸雞、甜點與熱飲補充體力', mapQuery: 'JR大塚駅 コンビニ' }
+            {
+              slot: '全天',
+              title: '東京迪士尼海洋 Tokyo DisneySea (9:00 - )',
+              detail: '夢幻泉鄉 Fantasy Springs・冬季限定聖誕遊行與夜間水上匯演',
+              mapQuery: '東京ディズニーシー',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 24.5,
+                totalMins: 54,
+                trainMins: 42,
+                walkMins: 12,
+                route: '迪士尼度假區線 → 舞濱站轉 JR 京葉線至東京站 → JR 山手線返回大塚'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '超商',
+              detail: '閉園返回大塚後在超商採買炸雞、甜點與熱飲補充體力',
+              mapQuery: 'JR大塚駅 コンビニ'
+            }
           ]
         },
         {
@@ -337,22 +486,99 @@
           dayLabel: 'Day 4',
           dateLabel: '12/22 週二',
           summary: '築地市場、皇居、丸之內大樓展覽(有漂亮燈)、東京鐵塔點燈',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 11.8,
+            totalMins: 32,
+            trainMins: 26,
+            walkMins: 6,
+            route: 'JR 山手線（大塚 → 新橋）轉 都營大江戶線（汐留／大門 → 築地市場）'
+          },
           events: [
-            { slot: '早上1', title: '築地場外市場', detail: '新鮮海鮮丼、玉子燒、草莓大福邊走邊吃', mapQuery: '築地場外市場' },
-            { slot: '午餐', title: '築地美食續攤', detail: '品嚐築地壽司或海鮮料理', mapQuery: '築地場外市場' },
-            { slot: '下午1', title: '阿公導覽皇居', detail: '皇居東御苑、二重橋歷史文化深度導覽', mapQuery: '皇居二重橋' },
-            { slot: '下午2', title: '丸之內大樓展覽（有漂亮燈）', detail: '丸之內大樓冬季限定主題展與丸之內仲通香檳金點燈', mapQuery: '丸の内ビルディング' },
-            { slot: '晚上', title: '東京鐵塔點燈', detail: '欣賞冬季溫暖橘紅燈光與聖誕限定點燈', mapQuery: '東京タワー' }
+            {
+              slot: '早上1',
+              title: '築地（玉子燒）',
+              detail: '品嚐築地場外市場現煎香甜玉子燒與清晨小吃',
+              mapQuery: '築地場外市場 玉子焼き',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.3,
+                totalMins: 4,
+                trainMins: 0,
+                walkMins: 4,
+                route: '築地場外市場街區內步行移動'
+              }
+            },
+            {
+              slot: '午餐',
+              title: '築地',
+              detail: '新鮮海鮮丼、握壽司與場外市場美食續攤',
+              mapQuery: '築地場外市場',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 2.8,
+                totalMins: 16,
+                trainMins: 6,
+                walkMins: 10,
+                route: '東京Metro日比谷線（築地 → 日比谷，3 站）＋ 步行至皇居二重橋'
+              }
+            },
+            {
+              slot: '下午1',
+              title: '阿公導覽皇居',
+              detail: '皇居東御苑、二重橋歷史文化深度導覽',
+              mapQuery: '皇居二重橋',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 4.3,
+                totalMins: 27,
+                trainMins: 7,
+                walkMins: 20,
+                route: '先步行 0.9 km 賞丸之內仲通點燈 → 搭都營三田線（大手町 → 御成門）步行至東京鐵塔'
+              }
+            },
+            {
+              slot: '下午2',
+              title: '丸之內點燈、東京鐵塔',
+              detail: '欣賞丸之內仲通冬季香檳金點燈與東京鐵塔夜景',
+              mapQuery: '東京タワー'
+            }
           ]
         },
         {
           id: 'day5',
           dayLabel: 'Day 5',
           dateLabel: '12/23 週三',
-          summary: '寶可夢樂園 (11:00-19:00) & 花景之湯',
+          summary: '寶可夢樂園 (11:00-19:00)',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 26.0,
+            totalMins: 60,
+            trainMins: 45,
+            walkMins: 15,
+            route: 'JR 山手線（大塚 → 新宿）轉 京王線（新宿 → 京王讀賣樂園站）＋ 空中纜車／接駁巴士'
+          },
           events: [
-            { slot: '全天', title: '寶可夢樂園 PokéPark KANTO (11:00 - 19:00)', detail: '位於讀賣樂園內的全新寶可夢主題園區全日暢玩', mapQuery: 'よみうりランド' },
-            { slot: '晚餐', title: '花景之湯；HANA・BIYORI 花園區', detail: '在絕景天然溫泉與數位花藝溫室園區放鬆享用晚餐', mapQuery: '花景の湯 HANA・BIYORI' }
+            {
+              slot: '全天',
+              title: '寶可夢樂園 PokéPark KANTO (11:00 - 19:00)',
+              detail: '位於讀賣樂園內的全新寶可夢主題園區全日暢玩',
+              mapQuery: 'よみうりランド',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.6,
+                totalMins: 8,
+                trainMins: 0,
+                walkMins: 8,
+                route: '讀賣樂園隣接區域步行／園內免費接駁車直達花景之湯'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '花景之湯 (10:00–22:00)；HANA・BIYORI 花園區 (10:00–20:00)',
+              detail: '在絕景天然溫泉與數位花藝溫室園區放鬆享用晚餐',
+              mapQuery: '花景の湯 HANA・BIYORI'
+            }
           ]
         },
         {
@@ -360,59 +586,255 @@
           dayLabel: 'Day 6',
           dateLabel: '12/24 週四',
           summary: '澀谷專輯店、明治神宮、表參道、竹下通、惠比壽花園',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 11.5,
+            totalMins: 26,
+            trainMins: 21,
+            walkMins: 5,
+            route: 'JR 山手線內回り直達（大塚 → 原宿，7 站免轉乘）'
+          },
           events: [
-            { slot: '早上1', title: '竹下通可麗餅・小吃', detail: '原宿竹下通經典草莓可麗餅與潮流小店', mapQuery: '竹下通り' },
-            { slot: '早上2', title: '澀谷專輯店 / 明治神宮', detail: '參拜明治神宮大鳥居森林步道，並逛澀谷 Tower Records / HMV 專輯店', mapQuery: '明治神宮' },
-            { slot: '午餐', title: '11:00 Tokyo Burger', detail: '已指定 Google Maps 專屬餐廳座標', mapUrl: 'https://maps.app.goo.gl/Go4yKkMLXKc978od8' },
-            { slot: '下午1', title: '表參道', detail: '表參道欅樹大道建築巡禮與聖誕燈飾散步', mapQuery: '表参道' },
-            { slot: '下午2', title: '惠比壽花園廣場', detail: '欣賞巴卡拉水晶吊燈與歐風廣場聖誕點燈', mapQuery: '恵比寿ガーデンプレイス' },
-            { slot: '晚餐', title: '酒吧 + 烏龍麵', detail: '平安夜微醺小酌搭配暖心日式烏龍麵', mapQuery: '恵比寿 うどん' }
+            {
+              slot: '早上2',
+              title: '明治神宮 (06:40–16:00)',
+              detail: '參拜明治神宮大鳥居森林步道，順遊竹下通可麗餅小吃',
+              mapQuery: '明治神宮',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.8,
+                totalMins: 10,
+                trainMins: 0,
+                walkMins: 10,
+                route: '神宮橋出站步行穿越原宿商圈前往漢堡店'
+              }
+            },
+            {
+              slot: '午餐',
+              title: '11:00 原宿 Tokyo Burger',
+              detail: '已指定 Google Maps 專屬餐廳座標',
+              mapUrl: 'https://maps.app.goo.gl/Go4yKkMLXKc978od8',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 1.8,
+                totalMins: 22,
+                trainMins: 0,
+                walkMins: 22,
+                route: '沿表參道林蔭大道一路逛街散步前往澀谷 Tower Records（街區連續步行最順）'
+              }
+            },
+            {
+              slot: '下午1',
+              title: '表參道；澀谷 Tower Record 專輯店 (11:00–22:00)',
+              detail: '表參道建築與聖誕燈飾散步，前往澀谷 Tower Records 逛專輯',
+              mapUrl: 'https://maps.app.goo.gl/CG16EKEL5BeqBzad6',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 1.6,
+                totalMins: 6,
+                trainMins: 2,
+                walkMins: 4,
+                route: 'JR 山手線內回り（澀谷 → 惠比壽，1 站）＋ 步行至花園廣場'
+              }
+            },
+            {
+              slot: '下午2',
+              title: '惠比壽',
+              detail: '惠比壽花園廣場欣賞巴卡拉水晶吊燈與歐風聖誕點燈',
+              mapQuery: '恵比寿ガーデンプレイス',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.7,
+                totalMins: 9,
+                trainMins: 0,
+                walkMins: 9,
+                route: '由惠比壽花園廣場經 Skywalk 步行至惠比壽站西口商圈'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '山長烏龍麵 惠比壽店（酒と肴・手打ちうどん 山長 恵比寿店 / 酒吧 + 烏龍麵）',
+              detail: '惠比壽站西口步行約 3 分鐘，平安夜小酌搭配 Q 彈現打烏龍麵',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=酒と肴・手打ちうどん+山長+恵比寿店'
+            }
           ]
         },
         {
           id: 'day7',
           dayLabel: 'Day 7',
           dateLabel: '12/25 週五',
-          summary: '小江戶川越一日遊',
+          summary: '川越',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 32.5,
+            totalMins: 48,
+            trainMins: 36,
+            walkMins: 12,
+            route: 'JR 山手線（大塚 → 池袋，1 站）轉 東武東上線急行（池袋 → 川越）＋ 巡迴巴士／步行'
+          },
           events: [
-            { slot: '全天', title: '川越（藏造老街・時之鐘・冰川神社・菓子屋橫丁）', detail: '從池袋轉東武東上線急行約 30 分鐘直達，體驗江戶風情與地瓜甜點', mapQuery: '川越 時の鐘' }
+            {
+              slot: '全天',
+              title: '川越（藏造老街・時之鐘・冰川神社・菓子屋橫丁）',
+              detail: '從池袋轉東武東上線急行約 30 分鐘直達，體驗江戶風情與地瓜甜點',
+              mapQuery: '川越 時の鐘'
+            }
           ]
         },
         {
           id: 'day8',
           dayLabel: 'Day 8',
           dateLabel: '12/26 週六',
-          summary: '睡覺 ~ 中目黑代官山逛街・麻布笄軒・關東煮・點燈',
+          summary: '睡覺～中目黑代官山逛街',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 13.8,
+            totalMins: 33,
+            trainMins: 28,
+            walkMins: 5,
+            route: 'JR 山手線（大塚 → 澀谷）轉 東急東橫線（澀谷 → 代官山／中目黑）'
+          },
           events: [
-            { slot: '早上1', title: '睡飽飽悠閒出發 → 中目黑・代官山逛街', detail: '不趕早起，悠閒散步於目黑川沿岸與代官山蔦屋書店文青街區', mapQuery: '代官山 蔦屋書店' },
-            { slot: '午餐', title: '麻布笄軒 中目黑', detail: '中目黑人氣洋食名店（漢堡排、蛋包飯）', mapQuery: '麻布笄軒 中目黒店' },
-            { slot: '下午1', title: '中目黑・代官山選物店與咖啡巡禮', detail: '探索中目黑高架下與質感選物店', mapQuery: '中目黒高架下' },
-            { slot: '晚餐', title: '關東煮', detail: '冬夜暖胃日式關東煮居酒屋', mapQuery: '中目黒 おでん' },
-            { slot: '晚上', title: '中目黑 / 涉谷周邊冬季點燈', detail: '目黑川冬日燈飾散步', mapQuery: '目黒川 イルミネーション' }
+            {
+              slot: '早上1',
+              title: '睡飽飽悠閒出發 → 中目黑・代官山逛街',
+              detail: '不趕早起，悠閒散步於目黑川沿岸與代官山蔦屋書店文青街區',
+              mapQuery: '代官山 蔦屋書店',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.7,
+                totalMins: 9,
+                trainMins: 0,
+                walkMins: 9,
+                route: '從代官山散步下坡前往中目黑目黑川沿岸餐廳'
+              }
+            },
+            {
+              slot: '午餐',
+              title: '（隨緣）麻布笄軒 中目黑',
+              detail: '中目黑人氣洋食名店（漢堡排、蛋包飯）',
+              mapUrl: 'https://maps.app.goo.gl/yWLaLEQ8C4WEKAEC8',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.4,
+                totalMins: 5,
+                trainMins: 0,
+                walkMins: 5,
+                route: '中目黑高架下與目黑川兩岸街區步行'
+              }
+            },
+            {
+              slot: '下午1',
+              title: '中目黑代官山逛街',
+              detail: '探索中目黑高架下與質感選物店、咖啡廳巡禮',
+              mapQuery: '中目黒高架下',
+              transitToNext: {
+                mode: 'walk',
+                distanceKm: 0.5,
+                totalMins: 6,
+                trainMins: 0,
+                walkMins: 6,
+                route: '中目黑站周邊巷弄步行至關東煮居酒屋'
+              }
+            },
+            {
+              slot: '晚餐',
+              title: '關東煮',
+              detail: '冬夜暖胃日式關東煮居酒屋',
+              mapQuery: '中目黒 おでん',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 2.2,
+                totalMins: 12,
+                trainMins: 4,
+                walkMins: 8,
+                route: '目黑川沿岸散步或搭日比谷線 1 站至惠比壽／六本木點燈區'
+              }
+            },
+            {
+              slot: '晚上',
+              title: '點燈',
+              detail: '目黑川／周邊冬日燈飾散步',
+              mapQuery: '目黒川 イルミネーション'
+            }
           ]
         },
         {
           id: 'day9',
           dayLabel: 'Day 9',
           dateLabel: '12/27 週日',
-          summary: '草莓蛋糕 & 巢鴨商店街最後採買',
+          summary: '巢鴨商店街～',
+          startTransit: {
+            mode: 'transit',
+            distanceKm: 1.8,
+            totalMins: 9,
+            trainMins: 3,
+            walkMins: 6,
+            route: '從大塚住宿搭乘 JR 山手線或步行前往享用草莓蛋糕'
+          },
           events: [
-            { slot: '早餐', title: '草莓蛋糕', detail: '旅程最後一天早晨享用日本冬季香甜草莓蛋糕', mapQuery: '巣鴨 ケーキ' },
-            { slot: '全天', title: '巢鴨商店街 ~ 伴手禮採買與返程', detail: '從大塚搭山手線 1 站即達巢鴨地藏通商店街，採買伴手禮後前往機場', mapQuery: '巣鴨地蔵通り商店街' }
+            {
+              slot: '早餐',
+              title: '草莓蛋糕',
+              detail: '旅程最後一天早晨享用指定名店香甜草莓蛋糕',
+              mapUrl: 'https://maps.app.goo.gl/VZqpHZc3UwsitnM29',
+              transitToNext: {
+                mode: 'transit',
+                distanceKm: 1.8,
+                totalMins: 8,
+                trainMins: 3,
+                walkMins: 5,
+                route: '搭 JR 山手線至巢鴨站（距大塚僅 1 站）＋ 步行至地藏通商店街'
+              }
+            },
+            {
+              slot: '全天',
+              title: '巢鴨商店街～伴手禮採買與返程',
+              detail: '從大塚搭山手線 1 站即達巢鴨地藏通商店街，採買伴手禮後前往機場',
+              mapQuery: '巣鴨地蔵通り商店街'
+            }
           ]
         }
       ]
     };
 
     // =========================================================================
-    // 2. 行李清單 9 大分類資料（完整還原圖片中的 v 與 x 標記）
+    // 1.5 點到點移動距離計算機地點庫（座標 + 軌道交通樞紐資訊）
+    // =========================================================================
+    const TOKYO_WAYPOINTS = [
+      { id: 'otsuka', day: '住宿', name: '🏠 大塚住宿基地（JR 大塚站）', area: '山手線 JY20', lat: 35.7314, lng: 139.7285, line: 'JR 山手線', query: 'JR大塚駅' },
+      { id: 'ikebukuro', day: 'Day 1', name: '池袋（文字燒 / 夜間商圈）', area: '山手線 JY19', lat: 35.7295, lng: 139.7109, line: 'JR 山手線', query: '池袋駅' },
+      { id: 'koami', day: 'Day 2', name: '小網神社（人形町站）', area: '日比谷線 H14', lat: 35.6845, lng: 139.7803, line: 'Metro 日比谷線 / 淺草線', query: '小網神社' },
+      { id: 'yaesu_sushi', day: 'Day 2', name: '鮨 博多まつもと 八重洲店', area: '東京站八重洲口', lat: 35.6815, lng: 139.7706, line: 'JR 山手線・東京站', query: 'Sushi Hakata Matsumoto Yaesu' },
+      { id: 'kitte', day: 'Day 2', name: 'KITTE 丸之內古生物展覽', area: '東京站丸之內南口', lat: 35.6797, lng: 139.7649, line: 'JR 山手線・丸之內線', query: 'KITTE丸の内' },
+      { id: 'akihabara', day: 'Day 2', name: '秋葉原（女僕咖 / 鏡頭店 / 拉麵）', area: '山手線 JY29', lat: 35.6984, lng: 139.7731, line: 'JR 山手線・日比谷線', query: '秋葉原駅' },
+      { id: 'nihonbashi_pk', day: 'Day 2', name: '日本橋（寶可夢中心 DX）', area: '銀座線 G11', lat: 35.6812, lng: 139.7745, line: 'Metro 銀座線 / 東西線', query: 'ポケモンセンタートウキョーDX' },
+      { id: 'disneysea', day: 'Day 3', name: '東京迪士尼海洋 Tokyo DisneySea', area: '舞濱・京葉線', lat: 35.6267, lng: 139.8851, line: 'JR 京葉線＋度假區線', query: '東京ディズニーシー' },
+      { id: 'tsukiji', day: 'Day 4', name: '築地場外市場（玉子燒 / 海鮮）', area: '日比谷線 H11', lat: 35.6655, lng: 139.7707, line: 'Metro 日比谷線 / 大江戶線', query: '築地場外市場' },
+      { id: 'imperial', day: 'Day 4', name: '皇居（二重橋 / 東御苑）', area: '大手町・日比谷', lat: 35.6802, lng: 139.7575, line: 'Metro 三田線 / 日比谷線', query: '皇居二重橋' },
+      { id: 'marunouchi_light', day: 'Day 4', name: '丸之內仲通點燈', area: '東京站西側', lat: 35.6795, lng: 139.7628, line: 'JR 山手線・丸之內線', query: '丸の内仲通り' },
+      { id: 'tokyo_tower', day: 'Day 4', name: '東京鐵塔點燈', area: '御成門 / 赤羽橋', lat: 35.6586, lng: 139.7454, line: '都營三田線 / 大江戶線', query: '東京タワー' },
+      { id: 'pokepark', day: 'Day 5', name: '寶可夢樂園 PokéPark（讀賣樂園）', area: '京王相模原線', lat: 35.6247, lng: 139.5174, line: '京王線＋空中纜車', query: 'よみうりランド' },
+      { id: 'hana_biyori', day: 'Day 5', name: '花景之湯 & HANA・BIYORI 花園區', area: '讀賣樂園隣接', lat: 35.6269, lng: 139.5208, line: '京王線＋園內接駁', query: '花景の湯 HANA・BIYORI' },
+      { id: 'meiji_jingu', day: 'Day 6', name: '明治神宮 / 竹下通', area: '山手線 JY13', lat: 35.6764, lng: 139.6993, line: 'JR 山手線（原宿站）', query: '明治神宮' },
+      { id: 'tokyo_burger', day: 'Day 6', name: '原宿 Tokyo Burger', area: '原宿・裏原宿', lat: 35.6708, lng: 139.7042, line: 'JR 山手線 / 千代田線', query: '原宿 Tokyo Burger' },
+      { id: 'shibuya_tower', day: 'Day 6', name: '表參道 & 澀谷 Tower Records 專輯店', area: '山手線 JY12', lat: 35.6619, lng: 139.7013, line: 'JR 山手線・銀座線', query: 'タワーレコード渋谷店' },
+      { id: 'ebisu_garden', day: 'Day 6', name: '惠比壽花園廣場', area: '山手線 JY11', lat: 35.6424, lng: 139.7133, line: 'JR 山手線・日比谷線', query: '恵比寿ガーデンプレイス' },
+      { id: 'yamacho_udon', day: 'Day 6', name: '山長烏龍麵 惠比壽店（酒吧+烏龍麵）', area: '惠比壽站西口', lat: 35.6476, lng: 139.7081, line: 'JR 山手線・日比谷線', query: '酒と肴・手打ちうどん 山長 恵比寿店' },
+      { id: 'kawagoe', day: 'Day 7', name: '小江戶川越（時之鐘・藏造老街）', area: '東武東上線', lat: 35.9242, lng: 139.4832, line: '東武東上線急行（池袋轉）', query: '川越 時の鐘' },
+      { id: 'nakameguro', day: 'Day 8', name: '中目黑 & 代官山逛街（麻布笄軒）', area: '東橫線 / 日比谷線', lat: 35.6443, lng: 139.6992, line: '東急東橫線・日比谷線', query: '中目黒駅' },
+      { id: 'sugamo', day: 'Day 9', name: '巢鴨地藏通商店街', area: '山手線 JY21', lat: 35.7365, lng: 139.7367, line: 'JR 山手線（距大塚 1 站）', query: '巣鴨地蔵通り商店街' }
+    ];
+
+    // =========================================================================
+    // 2. 行李清單 9 大分類資料（完整收錄表格項目，保留 v 預設勾選與 x 選配標記）
     // =========================================================================
     const PACKING_CATEGORIES = [
       {
-        id: 'cat-gear',
+        id: 'gear',
         title: '裝備',
-        icon: 'fa-suitcase',
-        color: 'text-sky-700 bg-sky-50 border-sky-200',
+        icon: 'fa-suitcase-rolling',
+        color: 'bg-amber-50 text-amber-800 border-amber-200',
         items: [
           { key: 'gear_1', name: '旅行箱', defaultChecked: true, isExcludedMark: false },
           { key: 'gear_2', name: '自助旅行背包', defaultChecked: true, isExcludedMark: false },
@@ -422,10 +844,10 @@
         ]
       },
       {
-        id: 'cat-carryon',
+        id: 'carryon',
         title: '隨身攜帶之物',
         icon: 'fa-bag-shopping',
-        color: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+        color: 'bg-sky-50 text-sky-800 border-sky-200',
         items: [
           { key: 'carry_1', name: '相機、記憶卡、電池', defaultChecked: false, isExcludedMark: false },
           { key: 'carry_2', name: '保濕乳液', defaultChecked: false, isExcludedMark: true },
@@ -442,16 +864,16 @@
         ]
       },
       {
-        id: 'cat-docs',
+        id: 'docs',
         title: '隨身攜帶之文件',
         icon: 'fa-passport',
-        color: 'text-rose-700 bg-rose-50 border-rose-200',
+        color: 'bg-rose-50 text-rose-800 border-rose-200',
         items: [
           { key: 'doc_1', name: '證件文件', defaultChecked: false, isExcludedMark: false },
-          { key: 'doc_2', name: '護照、簽證（日本免簽）', defaultChecked: false, isExcludedMark: false },
-          { key: 'doc_3', name: '電子機票（多影印幾份）', defaultChecked: false, isExcludedMark: false },
+          { key: 'doc_2', name: '護照、簽證（日本免簽確認）', defaultChecked: false, isExcludedMark: false },
+          { key: 'doc_3', name: '電子機票（多影印一份備用）', defaultChecked: false, isExcludedMark: false },
           { key: 'doc_4', name: '信用卡', defaultChecked: false, isExcludedMark: false },
-          { key: 'doc_5', name: '台幣、外幣', defaultChecked: false, isExcludedMark: false },
+          { key: 'doc_5', name: '台幣、外幣（日圓）', defaultChecked: false, isExcludedMark: false },
           { key: 'doc_6', name: '大頭照兩張', defaultChecked: true, isExcludedMark: false },
           { key: 'doc_7', name: '行程表', defaultChecked: false, isExcludedMark: false },
           { key: 'doc_8', name: '地圖（電子、紙本）', defaultChecked: false, isExcludedMark: false },
@@ -465,15 +887,15 @@
         ]
       },
       {
-        id: 'cat-clothes',
+        id: 'clothes',
         title: '衣物鞋類',
         icon: 'fa-shirt',
-        color: 'text-amber-800 bg-amber-50 border-amber-200',
+        color: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         items: [
           { key: 'cloth_1', name: '換洗服裝', defaultChecked: true, isExcludedMark: false },
           { key: 'cloth_2', name: '帽子', defaultChecked: false, isExcludedMark: false },
           { key: 'cloth_3', name: '手套、圍巾（冬天）', defaultChecked: false, isExcludedMark: true },
-          { key: 'cloth_4', name: '泳衣、太陽眼鏡、泳帽', defaultChecked: false, isExcludedMark: true },
+          { key: 'cloth_4', name: '泳衣、太陽眼鏡、遮陽帽', defaultChecked: false, isExcludedMark: true },
           { key: 'cloth_5', name: '內衣褲、睡衣', defaultChecked: true, isExcludedMark: false },
           { key: 'cloth_6', name: '襪子', defaultChecked: true, isExcludedMark: false },
           { key: 'cloth_7', name: '拖鞋', defaultChecked: false, isExcludedMark: false },
@@ -481,12 +903,12 @@
         ]
       },
       {
-        id: 'cat-toiletries',
-        title: '盥洗・衛生用品',
+        id: 'toiletries',
+        title: '盥洗、衛生用品',
         icon: 'fa-pump-soap',
-        color: 'text-teal-700 bg-teal-50 border-teal-200',
+        color: 'bg-teal-50 text-teal-800 border-teal-200',
         items: [
-          { key: 'toil_1', name: '盥洗用具（沐浴乳、洗髮精、潤髮乳、毛巾、洗面乳）', defaultChecked: false, isExcludedMark: false },
+          { key: 'toil_1', name: '盥洗用具（沐浴乳、洗髮精、潤髮乳、毛巾、吸水毛巾）', defaultChecked: false, isExcludedMark: false },
           { key: 'toil_2', name: '牙膏、牙刷、牙線', defaultChecked: true, isExcludedMark: false },
           { key: 'toil_3', name: '生理用品', defaultChecked: true, isExcludedMark: false },
           { key: 'toil_4', name: '刮鬍刀', defaultChecked: true, isExcludedMark: false },
@@ -495,10 +917,10 @@
         ]
       },
       {
-        id: 'cat-cosmetics',
+        id: 'cosmetics',
         title: '化妝 & 保養品',
-        icon: 'fa-spa',
-        color: 'text-pink-700 bg-pink-50 border-pink-200',
+        icon: 'fa-spray-can-sparkles',
+        color: 'bg-pink-50 text-pink-800 border-pink-200',
         items: [
           { key: 'cosm_1', name: '化妝品', defaultChecked: false, isExcludedMark: true },
           { key: 'cosm_2', name: '乳液', defaultChecked: true, isExcludedMark: false },
@@ -511,10 +933,10 @@
         ]
       },
       {
-        id: 'cat-daily',
+        id: 'daily',
         title: '生活用品',
-        icon: 'fa-mug-hot',
-        color: 'text-orange-700 bg-orange-50 border-orange-200',
+        icon: 'fa-house-medical-flag',
+        color: 'bg-orange-50 text-orange-800 border-orange-200',
         items: [
           { key: 'daily_1', name: '延長線（住多人 Hostel 用）', defaultChecked: false, isExcludedMark: true },
           { key: 'daily_2', name: '鬧鐘', defaultChecked: false, isExcludedMark: true },
@@ -531,27 +953,27 @@
         ]
       },
       {
-        id: 'cat-electronics',
+        id: 'tech',
         title: '電腦 & 相機 & 手機裝備',
         icon: 'fa-camera-retro',
-        color: 'text-slate-700 bg-slate-100 border-slate-300',
+        color: 'bg-slate-100 text-slate-800 border-slate-300',
         items: [
-          { key: 'elec_1', name: '手機充電器', defaultChecked: false, isExcludedMark: false },
-          { key: 'elec_2', name: '萬用插座', defaultChecked: false, isExcludedMark: false },
-          { key: 'elec_3', name: '耳機', defaultChecked: false, isExcludedMark: true },
-          { key: 'elec_4', name: 'Mp3', defaultChecked: false, isExcludedMark: true },
-          { key: 'elec_5', name: '外接硬碟', defaultChecked: false, isExcludedMark: true },
-          { key: 'elec_6', name: '讀卡機', defaultChecked: false, isExcludedMark: true },
-          { key: 'elec_7', name: '行動電源 / 電池 / 傳輸線（隨身）', defaultChecked: false, isExcludedMark: false },
-          { key: 'elec_8', name: '相機記憶卡、備用電池（隨身）', defaultChecked: false, isExcludedMark: false },
-          { key: 'elec_9', name: '充電器', defaultChecked: false, isExcludedMark: false }
+          { key: 'tech_1', name: '手機充電器', defaultChecked: false, isExcludedMark: false },
+          { key: 'tech_2', name: '萬用插座', defaultChecked: false, isExcludedMark: false },
+          { key: 'tech_3', name: '耳機', defaultChecked: false, isExcludedMark: true },
+          { key: 'tech_4', name: 'Mp3', defaultChecked: false, isExcludedMark: true },
+          { key: 'tech_5', name: '外接硬碟', defaultChecked: false, isExcludedMark: true },
+          { key: 'tech_6', name: '讀卡機', defaultChecked: false, isExcludedMark: true },
+          { key: 'tech_7', name: '行動電源 / 電池 / 傳輸線（隨身）', defaultChecked: false, isExcludedMark: false },
+          { key: 'tech_8', name: '相機記憶卡、備用電池（隨身）', defaultChecked: false, isExcludedMark: false },
+          { key: 'tech_9', name: '充電器', defaultChecked: false, isExcludedMark: false }
         ]
       },
       {
-        id: 'cat-meds',
+        id: 'meds',
         title: '常用藥品 & 貼身用品',
         icon: 'fa-kit-medical',
-        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        color: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         items: [
           { key: 'med_1', name: '感冒藥', defaultChecked: false, isExcludedMark: true },
           { key: 'med_2', name: '腸胃藥', defaultChecked: false, isExcludedMark: true },
@@ -583,7 +1005,7 @@
       { jyCode: 'JY08', name: '大崎', jp: 'Osaki', isTripStop: false, isHotel: false, days: [], spots: '臨海線直通台場樞紐站', transfers: ['臨海線 (Rinkai Line)', 'JR 湘南新宿線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 12, mins: 25 } },
       { jyCode: 'JY09', name: '五反田', jp: 'Gotanda', isTripStop: false, isHotel: false, days: [], spots: '美食居酒屋聚集地與東急池上線起點', transfers: ['都營淺草線 (A)', '東急池上線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 11, mins: 23 } },
       { jyCode: 'JY10', name: '目黑', jp: 'Meguro', isTripStop: true, isHotel: false, days: ['Day 8'], spots: '步行或轉乘前往目黑川沿岸、中目黑散步圈', transfers: ['南北線 (N)', '都營三田線 (I)', '東急目黑線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 10, mins: 21 } },
-      { jyCode: 'JY11', name: '惠比壽', jp: 'Ebisu', isTripStop: true, isHotel: false, days: ['Day 6', 'Day 8'], spots: 'Day 6 惠比壽花園廣場水晶吊燈、酒吧＋烏龍麵；Day 8 轉日比谷線至中目黑（僅 1 站！）', transfers: ['日比谷線 (H 往中目黑/築地)', 'JR 湘南新宿線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 9, mins: 19 } },
+      { jyCode: 'JY11', name: '惠比壽', jp: 'Ebisu', isTripStop: true, isHotel: false, days: ['Day 6', 'Day 8'], spots: 'Day 6 惠比壽花園廣場水晶吊燈、山長烏龍麵 惠比壽店（酒吧＋烏龍麵）；Day 8 轉日比谷線至中目黑（僅 1 站！）', transfers: ['日比谷線 (H 往中目黑/築地)', 'JR 湘南新宿線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 9, mins: 19 } },
       { jyCode: 'JY12', name: '澀谷', jp: 'Shibuya', isTripStop: true, isHotel: false, days: ['Day 6', 'Day 8'], spots: 'Day 6 澀谷專輯店（Tower Records/HMV）；Day 8 轉東急東橫線至代官山・中目黑', transfers: ['銀座線 (G)', '半藏門線 (Z)', '副都心線 (F)', '東急東橫線（往代官山/中目黑）'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 8, mins: 17 } },
       { jyCode: 'JY13', name: '原宿', jp: 'Harajuku', isTripStop: true, isHotel: false, days: ['Day 6'], spots: '竹下通可麗餅小吃、明治神宮參拜、表參道精品逛街', transfers: ['千代田線 (C 明治神宮前)', '副都心線 (F 明治神宮前)'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 7, mins: 15 } },
       { jyCode: 'JY14', name: '代代木', jp: 'Yoyogi', isTripStop: false, isHotel: false, days: [], spots: '鄰近明治神宮北參道與新宿南口步行圈', transfers: ['都營大江戶線 (E)', 'JR 中央・總武線'], fromOtsuka: { dir: '內回り（池袋・新宿・澀谷方向）', stops: 6, mins: 13 } },
@@ -690,6 +1112,8 @@
     let packingFilter = 'all'; // 'all' | 'unpacked' | 'packed' | 'excluded'
     let selectedYamanoteCode = 'JY20'; // 預設大塚住宿基地 (JY20)
     let subwayMapZoom = 1;
+    let calcOriginId = 'otsuka';
+    let calcDestId = 'koami';
 
     function loadState() {
       try {
@@ -1276,6 +1700,92 @@
       }
     }
 
+    function updateCalcOrigin(val) {
+      calcOriginId = val;
+      renderTripWorkspace();
+    }
+
+    function updateCalcDest(val) {
+      calcDestId = val;
+      renderTripWorkspace();
+    }
+
+    function swapCalcPoints() {
+      const tmp = calcOriginId;
+      calcOriginId = calcDestId;
+      calcDestId = tmp;
+      renderTripWorkspace();
+    }
+
+    function calculatePointToPointEstimate(originId, destId) {
+      const p1 = TOKYO_WAYPOINTS.find(w => w.id === originId) || TOKYO_WAYPOINTS[0];
+      const p2 = TOKYO_WAYPOINTS.find(w => w.id === destId) || TOKYO_WAYPOINTS[2];
+
+      if (p1.id === p2.id) {
+        return {
+          p1,
+          p2,
+          isSame: true,
+          mode: 'walk',
+          distanceKm: 0,
+          totalMins: 0,
+          trainMins: 0,
+          walkMins: 0,
+          summary: '起點與終點相同，無需移動'
+        };
+      }
+
+      // Haversine 球面距離計算並乘以東京都市軌道／街道繞行係數 (1.28)
+      const toRad = deg => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(p2.lat - p1.lat);
+      const dLng = toRad(p2.lng - p1.lng);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const straightKm = R * c;
+      const routeKm = +(straightKm * 1.28).toFixed(1);
+
+      // 1.5 km 以內以步行串聯為主，超過 1.5 km 則以「軌道交通為主、步行轉乘為輔」估算
+      if (routeKm <= 1.5) {
+        const walkMins = Math.max(4, Math.round((routeKm / 4.5) * 60));
+        return {
+          p1,
+          p2,
+          isSame: false,
+          mode: 'walk',
+          distanceKm: routeKm,
+          totalMins: walkMins,
+          trainMins: 0,
+          walkMins: walkMins,
+          summary: `距離僅約 ${routeKm} km，建議直接沿街區散步步行（約 ${walkMins} 分鐘），省去進站上下樓梯轉乘時間`
+        };
+      }
+
+      const needTransfer = p1.line !== p2.line;
+      const walkMins = needTransfer ? 11 : 7;
+      const avgTrainSpeedKmh = routeKm > 18 ? 42 : 31; // 郊區急行車速較快，市區地鐵站距較密
+      const trainMins = Math.max(3, Math.round((routeKm / avgTrainSpeedKmh) * 60) + (needTransfer ? 4 : 0));
+      const totalMins = trainMins + walkMins;
+
+      const routeHint = needTransfer
+        ? `搭乘「${p1.line}」轉乘「${p2.line}」（約 ${trainMins} 分車程 ＋ 兩端出站步行約 ${walkMins} 分）`
+        : `可沿「${p1.line}」同線系統直達（約 ${trainMins} 分車程 ＋ 兩端出站步行約 ${walkMins} 分）`;
+
+      return {
+        p1,
+        p2,
+        isSame: false,
+        mode: 'transit',
+        distanceKm: routeKm,
+        totalMins,
+        trainMins,
+        walkMins,
+        summary: routeHint
+      };
+    }
+
     function renderYamanoteInteractiveSvg() {
       const cx = 380;
       const cy = 310;
@@ -1440,8 +1950,15 @@
         { dest: '池袋 (JY19) · Day 1 晚餐 / Day 7 轉東武往川越', stops: '1 站', mins: '約 2 分鐘' },
         { dest: '新宿 (JY15) · Day 5 轉京王線往寶可夢樂園', stops: '5 站', mins: '約 11 分鐘' },
         { dest: '原宿 (JY13) / 澀谷 (JY12) · Day 6 明治神宮/竹下通/專輯店', stops: '7~8 站', mins: '約 15~17 分鐘' },
-        { dest: '惠比壽 (JY11) / 目黑 (JY10) · Day 6 惠比壽花園 / Day 8 中目黑', stops: '9~10 站', mins: '約 19~21 分鐘' }
+        { dest: '惠比壽 (JY11) / 目黑 (JY10) · Day 6 山長烏龍麵・惠比壽花園 / Day 8 中目黑', stops: '9~10 站', mins: '約 19~21 分鐘' }
       ];
+
+      const calcRes = calculatePointToPointEstimate(calcOriginId, calcDestId);
+      const trainPct = calcRes.totalMins > 0 ? Math.round((calcRes.trainMins / calcRes.totalMins) * 100) : 0;
+      const walkPct = calcRes.totalMins > 0 ? (100 - trainPct) : 0;
+      const gmapsTransitUrl = 'https://www.google.com/maps/dir/?api=1&origin=' +
+        encodeURIComponent(calcRes.p1.query) + '&destination=' +
+        encodeURIComponent(calcRes.p2.query) + '&travelmode=transit';
 
       return `
         <div class="space-y-6">
@@ -1454,10 +1971,10 @@
                   <span>東京交通導航中樞 · 以大塚住宿基地為中心</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
-                  JR 山手線 30 站互動圖 & 東京地鐵轉乘攻略
+                  點到點距離計算機・JR 山手線 30 站互動圖 & 東京地鐵攻略
                 </h2>
                 <p class="text-xs sm:text-sm text-stone-200 mt-1">
-                  點擊環狀圖上的任意車站，立即查看所屬行程日、轉乘路線，以及從「大塚站 (JY20)」出發該搭順時針或逆時針！
+                  可任選兩景點估算「搭電車為主、步行轉乘為輔」的移動距離與時間，或點擊山手線車站查看轉乘方向！
                 </p>
               </div>
 
@@ -1475,6 +1992,101 @@
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
                 </a>
               </div>
+            </div>
+          </div>
+
+          <!-- 區塊 0：互動式「點到點移動距離與時間計算機」（搭交通工具為主、走路為輔） -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 flex items-center justify-center">
+                  <i class="fa-solid fa-route"></i>
+                </span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-winterNavy">點到點移動距離計算機（電車／地鐵為主・步行為輔）</h3>
+                  <p class="text-xs text-stone-500">收錄大塚住宿與 9 天全部景點，自由切換任意兩點估算距離與交通耗時</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-snow text-stone-600 border border-stone-200 text-[11px] font-bold">
+                收錄 ${TOKYO_WAYPOINTS.length} 個行程座標點
+              </span>
+            </div>
+
+            <!-- 起終點選擇器 -->
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
+              <div class="md:col-span-5">
+                <label class="block text-xs font-bold text-stone-500 mb-1">出發起點 (Origin)</label>
+                <select onchange="updateCalcOrigin(this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-snow border border-stone-200 text-xs sm:text-sm font-bold text-winterNavy focus:outline-none focus:border-winterNavy">
+                  ${TOKYO_WAYPOINTS.map(wp => `
+                    <option value="${wp.id}" ${wp.id === calcOriginId ? 'selected' : ''}>
+                      [${wp.day}] ${escapeHtml(wp.name)}
+                    </option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div class="md:col-span-1 flex justify-center">
+                <button onclick="swapCalcPoints()" title="起終點對調"
+                  class="w-10 h-10 rounded-2xl bg-snow hover:bg-winterNavy text-winterNavy hover:text-white border border-stone-200 flex items-center justify-center transition cursor-pointer">
+                  <i class="fa-solid fa-right-left text-xs"></i>
+                </button>
+              </div>
+
+              <div class="md:col-span-5">
+                <label class="block text-xs font-bold text-stone-500 mb-1">抵達終點 (Destination)</label>
+                <select onchange="updateCalcDest(this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-snow border border-stone-200 text-xs sm:text-sm font-bold text-winterNavy focus:outline-none focus:border-winterNavy">
+                  ${TOKYO_WAYPOINTS.map(wp => `
+                    <option value="${wp.id}" ${wp.id === calcDestId ? 'selected' : ''}>
+                      [${wp.day}] ${escapeHtml(wp.name)}
+                    </option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- 計算結果展示卡 -->
+            <div class="bg-gradient-to-r from-snow via-goldLight/50 to-snow rounded-2xl p-4 sm:p-5 border border-stone-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-2.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border
+                    ${calcRes.mode === 'walk'
+                      ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
+                      : 'bg-sky-100 text-sky-900 border-sky-200'}">
+                    ${calcRes.mode === 'walk' ? '🚶 步行串聯為主' : '🚃 軌道交通＋步行轉乘'}
+                  </span>
+                  <span class="px-3 py-1 rounded-xl bg-winterNavy text-amber-300 text-xs sm:text-sm font-extrabold">
+                    約 ${calcRes.distanceKm} km
+                  </span>
+                  <span class="px-3 py-1 rounded-xl bg-white text-winterNavy border border-stone-200 text-xs sm:text-sm font-extrabold">
+                    總耗時約 ${calcRes.totalMins} 分鐘
+                  </span>
+                </div>
+
+                <p class="text-xs sm:text-sm font-bold text-winterNavy leading-relaxed">
+                  ${escapeHtml(calcRes.summary)}
+                </p>
+
+                ${!calcRes.isSame ? `
+                  <div class="space-y-1 max-w-xl">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-stone-500">
+                      <span>🚃 電車／地鐵車程：約 ${calcRes.trainMins} 分 (${trainPct}%)</span>
+                      <span>🚶 步行／轉乘：約 ${calcRes.walkMins} 分 (${walkPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden flex">
+                      <div class="h-full bg-sky-600 transition-all duration-300" style="width: ${trainPct}%"></div>
+                      <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${walkPct}%"></div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <a href="${escapeHtml(gmapsTransitUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-winterNavy hover:bg-winterBlue text-white text-xs font-bold shadow-xs transition shrink-0">
+                <i class="fa-solid fa-diamond-turn-right text-amber-300"></i>
+                <span>Google Maps 大眾運輸即時路線</span>
+              </a>
             </div>
           </div>
 
@@ -1762,6 +2374,39 @@
       const events = getMergedDayEvents(trip, dayObj);
       const savedNote = (appState.dayNotes[trip.id] && appState.dayNotes[trip.id][dayObj.id]) || '';
 
+      function renderTransitCapsule(transitObj, isStartFromHotel) {
+        if (!transitObj) return '';
+        const isWalk = transitObj.mode === 'walk';
+        const badgeStyle = isWalk
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-sky-50 text-sky-900 border-sky-200';
+        const iconHtml = isWalk
+          ? '<i class="fa-solid fa-person-walking text-emerald-600"></i>'
+          : '<i class="fa-solid fa-train-subway text-sky-600"></i>';
+        const timeDetail = isWalk
+          ? `步行約 ${transitObj.walkMins} 分鐘`
+          : `車程 ${transitObj.trainMins} 分 ＋ 步行 ${transitObj.walkMins} 分（共約 ${transitObj.totalMins} 分）`;
+
+        return `
+          <div class="relative pl-5 sm:pl-7 py-1">
+            <div class="border-l-2 border-dashed border-stone-300 pl-4 py-1.5">
+              <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-snow/95 border border-stone-200/90 text-xs shadow-2xs">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border font-extrabold ${badgeStyle}">
+                  ${iconHtml}
+                  <span>${isStartFromHotel ? '🏠 大塚出發' : (isWalk ? '步行移動' : '電車＋步行')}</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-lg bg-winterNavy text-amber-300 font-extrabold">
+                  約 ${transitObj.distanceKm} km
+                </span>
+                <span class="font-bold text-winterNavy">${timeDetail}</span>
+                <span class="text-stone-500 hidden sm:inline">｜</span>
+                <span class="text-stone-600 font-medium">${escapeHtml(transitObj.route)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       return `
         <div class="space-y-6">
           <!-- 當日標題卡 -->
@@ -1787,11 +2432,12 @@
             </button>
           </div>
 
-          <!-- 行程時間軸卡片列表（無勾勾） -->
-          <div class="space-y-3.5">
+          <!-- 當日行程時間軸卡片 + 點到點移動距離連接膠囊 -->
+          <div class="space-y-1">
+            ${dayObj.startTransit ? renderTransitCapsule(dayObj.startTransit, true) : ''}
             ${events.length === 0 ? `
-              <div class="bg-white rounded-3xl p-8 border border-stone-200 text-center">
-                <p class="text-sm text-stone-500">這一天目前還沒有排定細項，點擊右上角「在此日新增景點」開始規劃！</p>
+              <div class="bg-white rounded-3xl p-8 border border-dashed border-stone-300 text-center text-sm text-stone-400">
+                這一天尚未安排固定行程，點擊上方「在此日新增景點」自由規劃吧！
               </div>
             ` : events.map((ev, idx) => {
               const mapHref = ev.mapUrl
@@ -1799,6 +2445,7 @@
                 : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.mapQuery || ev.title);
               const isCustom = idx >= baseCount;
               const customIdx = idx - baseCount;
+              const hasExtraLinks = Array.isArray(ev.extraLinks) && ev.extraLinks.length > 0;
 
               return `
                 <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1818,12 +2465,20 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                    <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-snow hover:bg-winterNavy text-winterNavy hover:text-white border border-stone-200 text-xs font-bold transition">
-                      <i class="fa-solid fa-location-dot text-vermilion"></i>
-                      <span>Google Maps</span>
-                    </a>
+                  <div class="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
+                    ${hasExtraLinks ? ev.extraLinks.map(linkObj => `
+                      <a href="${escapeHtml(linkObj.url)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-snow hover:bg-winterNavy text-winterNavy hover:text-white border border-stone-200 text-xs font-bold transition">
+                        <i class="fa-solid fa-location-dot text-vermilion"></i>
+                        <span>${escapeHtml(linkObj.label)}</span>
+                      </a>
+                    `).join('') : `
+                      <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-snow hover:bg-winterNavy text-winterNavy hover:text-white border border-stone-200 text-xs font-bold transition">
+                        <i class="fa-solid fa-location-dot text-vermilion"></i>
+                        <span>Google Maps</span>
+                      </a>
+                    `}
                     ${isCustom ? `
                       <button onclick="deleteCustomEvent('${dayObj.id}', ${customIdx})" title="刪除此自訂行程"
                         class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer">
@@ -1832,6 +2487,7 @@
                     ` : ''}
                   </div>
                 </div>
+                ${ev.transitToNext ? renderTransitCapsule(ev.transitToNext, false) : ''}
               `;
             }).join('')}
           </div>
