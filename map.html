@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -318,4 +318,851 @@
               <!-- 8. 地中海港灣（下方入口主舞台） -->
               <g class="port-zone" data-port="mediterranean-harbor" id="zone-mediterranean-harbor">
                 <path class="zone-shape" d="M295 495 C355 462, 520 462, 560 515 C580 542, 558 595, 480 606 C380 618, 280 595, 272 548 C268 525, 276 505, 295 495 Z"
-                  fill="#1d4ed8" stroke="#f7e7c4" stroke-width="3" filter="url(#soft
+                  fill="#1d4ed8" stroke="#f7e7c4" stroke-width="3" filter="url(#softShadow)"/>
+                <text x="422" y="534" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">地中海港灣</text>
+                <text x="422" y="553" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="600">Mediterranean Harbor</text>
+                <rect x="342" y="564" width="160" height="20" rx="10" fill="#071b34" opacity="0.8"/>
+                <text x="422" y="577.5" text-anchor="middle" fill="#f7e7c4" font-size="9.5" font-weight="700">✨ 翱翔 / Believe! 夜間秀</text>
+              </g>
+
+              <!-- 入口指示箭頭 -->
+              <g pointer-events="none">
+                <rect x="382" y="618" width="80" height="24" rx="12" fill="#d9a74a" />
+                <text x="422" y="634" text-anchor="middle" fill="#071b34" font-size="10.5" font-weight="900">▲ 正門入口</text>
+              </g>
+
+              <!-- 圖例 -->
+              <g transform="translate(18, 568)" pointer-events="none">
+                <rect x="0" y="0" width="190" height="72" rx="10" fill="#071b34" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.4"/>
+                <line x1="12" y1="20" x2="40" y2="20" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="6 4"/>
+                <text x="48" y="23.5" fill="#e0f2fe" font-size="9.5">渡輪航線（水路）</text>
+                <line x1="12" y1="40" x2="40" y2="40" stroke="#f7e7c4" stroke-width="3" stroke-dasharray="6 4"/>
+                <text x="48" y="43.5" fill="#fef3c7" font-size="9.5">電氣化鐵路（高架）</text>
+                <circle cx="26" cy="57" r="5" fill="#e11d48" stroke="#fff" stroke-width="1"/>
+                <text x="48" y="60.5" fill="#fecdd3" font-size="9.5">園區限定扭蛋機位置（共 2 處）</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 快速選擇海港膠囊列（方便手機直接點選） -->
+          <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="quick-port-pills"></div>
+        </div>
+
+        <!-- 右側（電腦版）/ 底部抽屜（手機版）：海港詳細資訊面板 -->
+        <aside id="detail-drawer" class="lg:col-span-5 glass-card rounded-t-3xl lg:rounded-2xl shadow-2xl border border-white/40 overflow-hidden flex flex-col fixed lg:static inset-x-0 bottom-0 z-50 lg:z-auto max-h-[82vh] lg:max-h-[760px] drawer-closed lg:translate-y-0">
+          <!-- 手機版拖曳關閉條 -->
+          <div class="lg:hidden flex items-center justify-center pt-2.5 pb-1 bg-jubilee-deep text-white cursor-pointer" id="drawer-handle">
+            <div class="w-12 h-1.5 rounded-full bg-white/35"></div>
+          </div>
+          <!-- 面板標題 -->
+          <div id="panel-header" class="px-5 py-4 bg-gradient-to-r from-jubilee-deep via-jubilee-navy to-jubilee-blue text-white flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold tracking-wider uppercase text-jubilee-goldLight" id="panel-en-name">Mediterranean Harbor</div>
+              <h2 class="text-xl font-black mt-0.5 flex items-center gap-2" id="panel-title">地中海港灣</h2>
+              <p class="text-xs text-sky-100/90 mt-1 leading-relaxed" id="panel-desc"></p>
+            </div>
+            <button id="close-drawer" class="lg:hidden shrink-0 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+          </div>
+
+          <!-- 子標籤頁：遊樂設施 / 表演 / 餐廳 / 商店 -->
+          <div class="flex border-b border-slate-200 bg-slate-50 px-2 pt-2 gap-1 overflow-x-auto no-scrollbar shrink-0" id="panel-subtabs">
+            <button data-subtab="rides" class="subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-jubilee-blue text-jubilee-navy bg-white whitespace-nowrap">遊樂設施</button>
+            <button data-subtab="shows" class="subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">表演</button>
+            <button data-subtab="restaurants" class="subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">餐廳</button>
+            <button data-subtab="shops" class="subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">商店 / 扭蛋</button>
+          </div>
+
+          <!-- 面板內容捲動區 -->
+          <div id="panel-content" class="p-4 overflow-y-auto flex-1 space-y-3 bg-white"></div>
+        </aside>
+      </div>
+
+      <!-- 底部補充卡：園外商店 & 扭蛋規則 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        <div class="glass-card rounded-2xl p-4 shadow-xl border border-white/40">
+          <h3 class="font-black text-jubilee-deep flex items-center gap-2 text-sm mb-2">
+            🥚 園區限定扭蛋提醒（兩處機台內容相同）
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            設於 <strong class="text-rose-700">驚魂古塔禮品店（美國海濱）</strong> 與 <strong class="text-rose-700">美人魚珍寶（美人魚礁湖）</strong>，擇一抽 SP 即可。單次約 <strong>¥500</strong>（通常每人一次限轉 <strong>4 顆</strong>，須同行者本人到場）。
+          </p>
+          <div class="flex flex-wrap gap-2 mt-2.5">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">🎄 2026 聖誕精靈 Li'l RingRing（至 12/25）</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200">✨ 25 週年特別扭蛋</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 shadow-xl border border-white/40">
+          <h3 class="font-black text-jubilee-deep flex items-center gap-2 text-sm mb-2">
+            🏬 園外商店資訊
+          </h3>
+          <ul class="text-xs text-slate-700 space-y-1.5">
+            <li class="flex items-center justify-between gap-2 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
+              <span><strong>北公園大道禮品</strong>（07:45–21:45）</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">免門票・無需 SP</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
+              <span><strong>南公園大道禮品</strong></span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">2026/11/16 起暫停營業</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：12/21 表演時間軸 ==================== -->
+    <section id="tab-shows" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-2xl border border-white/40">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-jubilee-deep">2026/12/21（週一）表演時間軸</h2>
+            <p class="text-xs text-slate-500 mt-0.5">點擊右側「想去」按鈕可自動儲存於瀏覽器，方便當天追蹤行程。</p>
+          </div>
+          <div id="saved-show-count" class="text-xs font-bold px-3 py-1.5 rounded-full bg-jubilee-light text-jubilee-navy border border-jubilee-cyan/30 self-start">
+            已標記 0 場
+          </div>
+        </div>
+        <div id="timeline-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 角色迎賓見面會時間表 -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl border border-white/40">
+        <h3 class="text-base font-black text-jubilee-deep mb-3 flex items-center gap-2">📸 角色迎賓見面會時間表</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-jubilee-deep text-sm">迪士尼海洋廣場</div>
+              <div class="text-slate-600 mt-0.5">入口附近（自由排隊）</div>
+            </div>
+            <div class="text-right font-bold text-jubilee-blue">
+              <div>09:15–10:15</div>
+              <div>12:00–13:50</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-jubilee-deep text-sm">漁村迎賓小屋</div>
+              <div class="text-slate-600 mt-0.5">美國海濱・鱈魚岬</div>
+            </div>
+            <div class="font-bold text-amber-800">09:30–20:00</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-jubilee-deep text-sm">「致候吾友」迎賓船塢</div>
+              <div class="text-slate-600 mt-0.5">失落河三角洲</div>
+            </div>
+            <div class="font-bold text-emerald-800">09:30–20:00</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-jubilee-deep text-sm">米奇＆好友迎賓小徑</div>
+              <div class="text-slate-600 mt-0.5">失落河三角洲（米奇/米妮/唐老鴨）</div>
+            </div>
+            <div class="font-bold text-rose-800">09:30–20:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：DPA / EP / SP 攻略 ==================== -->
+    <section id="tab-guide" class="tab-panel hidden space-y-5">
+      <!-- 比較表 -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-2xl border border-white/40 overflow-hidden">
+        <h2 class="text-lg sm:text-xl font-black text-jubilee-deep mb-4">DPA vs. EP vs. SP 完整比較</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-jubilee-deep text-white">
+                <th class="p-3 rounded-tl-xl">項目</th>
+                <th class="p-3">DPA（迪士尼尊享卡）</th>
+                <th class="p-3">EP（報名體驗）</th>
+                <th class="p-3 rounded-tr-xl">SP（預約等候卡）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-bold text-jubilee-deep">費用</td>
+                <td class="p-3 font-bold text-amber-700">付費（¥1,500–¥2,500／人）</td>
+                <td class="p-3 font-bold text-emerald-700">免費</td>
+                <td class="p-3 font-bold text-emerald-700">免費</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-jubilee-deep">取得方式</td>
+                <td class="p-3">先搶先贏，指定入場時段</td>
+                <td class="p-3">抽選制（一天限抽一次）</td>
+                <td class="p-3">先搶先贏，領取進店時段</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-bold text-jubilee-deep">適用對象</td>
+                <td class="p-3">熱門遊樂設施、大型表演（含 Believe!）</td>
+                <td class="p-3">僅適用指定舞台表演與見面會（<strong>設施無 EP</strong>）</td>
+                <td class="p-3">僅特殊期間熱門商店/扭蛋啟用；<strong>夢幻泉鄉已免抽自由進出</strong></td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-jubilee-deep">冷卻時間</td>
+                <td class="p-3"><strong>設施與表演分開計算</strong>；同類別需隔 60 分鐘或等該時段開始</td>
+                <td class="p-3">無冷卻時間，入園可一次抽完</td>
+                <td class="p-3">依當日系統提示（使用完畢或滿冷卻後可再領）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 入園過閘門後 3 步驟清單 -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl border border-white/40">
+        <h3 class="text-base sm:text-lg font-black text-jubilee-deep mb-4">🚀 入園過安檢閘門後：黃金 3 步驟</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 relative">
+            <div class="w-8 h-8 rounded-full bg-jubilee-blue text-white font-black flex items-center justify-center text-sm mb-2">1</div>
+            <h4 class="font-black text-jubilee-deep text-sm">立刻搶「冰雪之旅」DPA</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">全園最快售罄（¥2,500），建議由群組內一人統一先鎖定。若後續想補買 Soaring 或地心探險，需等冷卻時間。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 relative">
+            <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-black flex items-center justify-center text-sm mb-2">2</div>
+            <h4 class="font-black text-jubilee-deep text-sm">馬上接著搶 Believe! DPA</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>表演 DPA 跟設施 DPA 冷卻分開計算！</strong>不用等 60 分鐘，可以直接搶 19:30 的保留席，省下吹海風卡位時間。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 relative">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center text-sm mb-2">3</div>
+            <h4 class="font-black text-jubilee-deep text-sm">抽免費 EP ＋ 訂行動點餐</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">順手抽完 <strong>Dreams Take Flight</strong> 與 <strong>Dance the Globe!</strong> 的免費 EP，並預訂<strong>夢幻泉鄉</strong>三大強制行動點餐餐廳的時段。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 重要提醒 -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl border border-rose-200/70 bg-rose-50/90">
+        <h3 class="text-base font-black text-rose-800 mb-3 flex items-center gap-2">⚠️ 2026 年 12 月行前重要提醒</h3>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed list-disc pl-5">
+          <li><strong>40 週年免費 PP（優先入場卡）已終止</strong>：已於 2026/8/31 正式結束，目前遊樂設施沒有免費快通可抽。</li>
+          <li><strong>信用卡 3D 驗證</strong>：App 內購買 DPA 與行動點餐只能刷卡，務必事先確認信用卡在國外收得到簡訊或 Email 驗證碼，建議綁定 2 張備用。</li>
+          <li><strong>12 月海邊夜間秀保暖</strong>：東京迪士尼海洋靠海，傍晚後氣溫驟降且海風強勁，觀賞 19:30 的 Believe! 務必備齊防風外套、圍巾、手套與暖暖包。</li>
+          <li><strong>單人通道（Single Rider）</strong>：失落河三角洲的「印第安納瓊斯」與「憤怒雙神」支援單人通道，不介意分開坐可免費省下大量排隊時間。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手機版抽屜背景遮罩 -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 bg-slate-950/55 z-40 lg:hidden"></div>
+
+  <script>
+    // ==================== 完整園區資料庫 ====================
+    const PARK_DATA = {
+      'mediterranean-harbor': {
+        name: '地中海港灣',
+        en: 'Mediterranean Harbor',
+        desc: '入園第一站，南歐風情港都與水上大秀主舞台，包含 25 週年光雕與 Believe! 夜間秀。',
+        rides: [
+          { name: '翱翔：夢幻奇航（Soaring）', time: '約 5 分鐘', note: '飛行劇場', height: '身高 102 cm 以上', dpa: 2500 },
+          { name: '威尼斯貢多拉遊船', time: '約 11 分 30 秒', note: '人工划船遊覽運河' },
+          { name: '迪士尼海洋渡輪航線（地中海港灣站）', time: '約 7 分鐘', note: '交通型蒸汽船，往失落河三角洲' },
+          { name: '要塞探險', time: '自由參觀', note: '步行探索要塞機關與天文台' },
+          { name: '要塞探險「挑戰李奧納多」', time: '自由參觀', note: '解謎尋寶互動遊戲' }
+        ],
+        shows: [
+          { name: 'Sparkling Jubilee Celebration', time: '10:35 / 14:00', note: '約 15 分鐘・25 週年日間港灣慶典', badge: '自由觀賞' },
+          { name: 'Disney Christmas Greeting', time: '11:40 / 15:15', note: '約 15 分鐘・12/25 前限定聖誕迎賓', badge: '自由觀賞' },
+          { name: 'Believe! Sea of Dreams', time: '19:30', note: '約 30 分鐘・夜間水舞光雕秀（無 EP）', badge: 'DPA ¥2,500 / 自由' },
+          { name: 'Sparkling Jubilee Night', time: '20:15 / 20:55', note: '米拉科斯塔飯店外牆 25 週年光雕投影', badge: '自由觀賞' }
+        ],
+        restaurants: [
+          { name: '麥哲倫（Magellan\'s）', feature: '頂級西式套餐、酒類', method: '需 PS' },
+          { name: '卡納雷托餐館', feature: '披薩、義大利麵', method: '需 PS' },
+          { name: '波多菲諾咖啡坊', feature: '地中海烤雞、義大利麵', method: '自助取餐' },
+          { name: '尚比尼兄弟餐廳', feature: '披薩、三眼怪麻糬', method: '櫃檯點餐' },
+          { name: '餅乾媽媽西點', feature: '烘焙麵包、咖啡', method: '櫃檯點餐' },
+          { name: '威尼斯船夫小吃', feature: '義式冰淇淋、飲品', method: '外帶' },
+          { name: '小吃亭 Refrescos', feature: '煙燻火雞腿、啤酒', method: '外帶' }
+        ],
+        shops: [
+          { name: '恩波利歐商場', note: '園內最大百貨、綜合雜貨', sp: true },
+          { name: '迪士尼商場', note: '達菲＆好友周邊', sp: true },
+          { name: '回憶 Rimembranze', note: '25 週年歡騰藍空間＆限定商品', sp: true },
+          { name: '郵局文具店', note: '文具、明信片、書籍', sp: true },
+          { name: '情人甜點', note: '糖果餅乾伴手禮' },
+          { name: '費加洛服飾專櫃', note: '服飾、外套' },
+          { name: '威尼斯商人西點', note: '巧克力、餅乾禮盒' },
+          { name: '唐老鴨家庭用品店', note: '家飾生活雜貨' },
+          { name: '威尼斯嘉年華市集', note: '廚房用品、餐具' },
+          { name: '純美', note: '造型帽、髮箍' },
+          { name: '小市集', note: '造型髮箍、票卡夾' },
+          { name: '望洋', note: '造型髮箍、季節商品' },
+          { name: '美哉米妮', note: '飾品配件' },
+          { name: '照相用品社', note: '攝影用品、數位沖印' }
+        ]
+      },
+      'american-waterfront': {
+        name: '美國海濱',
+        en: 'American Waterfront',
+        desc: '懷舊紐約與鱈魚岬港灣風情，達菲商品最齊全，設有其中一處限定扭蛋機。',
+        rides: [
+          { name: '驚魂古塔', time: '約 2 分鐘', note: '室內自由落體', dpa: 1500 },
+          { name: '玩具總動員瘋狂遊戲屋', time: '約 7 分鐘', note: '3D 互動射擊', dpa: 2000 },
+          { name: '龜龜漫談', time: '約 30 分鐘', note: '室內互動劇場（日文為主）' },
+          { name: '迪士尼海洋電氣化鐵路（美國海濱站）', time: '約 2 分 30 秒', note: '往發現港' },
+          { name: '迪士尼海洋渡輪航線（美國海濱站）', time: '約 13 分鐘', note: '繞港灣一圈' },
+          { name: '大都會交通工具', time: '約 10 分鐘', note: '復古巴士與老爺車', closed: '維修保養中 2026/11/10–12/25' }
+        ],
+        shows: [
+          { name: 'Dance the Globe!', time: '12:50 / 14:35 / 16:55 / 18:40', note: '水濱公園（戶外）・約 25 分鐘', badge: 'EP / DPA' },
+          { name: '達菲與好友 Wonderful Friendship', time: '依預約場次', note: '鱈魚岬錦標美食・約 75 分鐘餐秀', badge: '事前完全預約制' }
+        ],
+        restaurants: [
+          { name: 'S.S.哥倫比亞餐廳', feature: '高級西式排餐', method: '需 PS' },
+          { name: '泰迪羅斯福歡飲廳', feature: '復古酒吧、調酒', method: '需 PS' },
+          { name: '櫻花餐廳', feature: '日式料理、豬排、烏龍麵', method: '需 PS' },
+          { name: '鱈魚岬錦標美食', feature: '漢堡、炸魚三明治', method: '櫃檯 / 行動點餐' },
+          { name: '鱈魚岬錦標美食 餐秀區', feature: '達菲餐秀', method: '事前完全預約制' },
+          { name: '紐約美味房', feature: '潛艇堡、三明治', method: '櫃檯 / 行動點餐' },
+          { name: '船塢邊快餐館', feature: '烤牛肉三明治', method: '櫃檯點餐' },
+          { name: '自由碼頭小吃', feature: '豬肉飯捲、聖代', method: '外帶' },
+          { name: '高潮小吃', feature: '米奇冰三明治、吉拿棒', method: '外帶' },
+          { name: '哈德遜河豐收小站', feature: '米奇冰三明治、熱飲', method: '外帶' }
+        ],
+        shops: [
+          { name: '史高治百貨公司', note: '達菲周邊品項最齊全', sp: true },
+          { name: '裴葛姑媽村莊商店', note: '達菲專屬木屋商店', sp: true },
+          { name: '蒸氣船米奇商號', note: '服飾、幸運兔奧斯華', sp: true },
+          { name: '驚魂古塔禮品店（扭蛋玩具）', note: '2026 聖誕精靈＆25 週年限定扭蛋（約 ¥500/次）', sp: true, gacha: true },
+          { name: '驚魂古塔禮品店（一般商品）', note: '紀念照、驚魂古塔周邊' },
+          { name: '彈簧狗禮品車', note: '《玩具總動員》周邊' },
+          { name: '報童小舖', note: '造型帽、髮箍' }
+        ]
+      },
+      'port-discovery': {
+        name: '發現港',
+        en: 'Port Discovery',
+        desc: '充滿復古未來感的海港，可搭高架電氣化鐵路快速往返美國海濱。',
+        rides: [
+          { name: '海底巡遊艇：尼莫＆好友的海洋世界', time: '約 5 分鐘', note: '動態模擬潛艇', height: '身高 90 cm 以上' },
+          { name: '水上逗趣船', time: '約 2 分 30 秒', note: '隨機旋轉水上氣墊船' },
+          { name: '迪士尼海洋電氣化鐵路（發現港站）', time: '約 2 分 30 秒', note: '往美國海濱' }
+        ],
+        shows: [],
+        restaurants: [
+          { name: '水平線海灣餐廳', feature: '漢堡排、牛排', method: '需 PS' },
+          { name: '海邊小吃', feature: '粉紅海鮮游泳圈包', method: '外帶' },
+          { name: '微風小站', feature: '炸披薩、冰棒', method: '外帶' }
+        ],
+        shops: [
+          { name: '觀天象禮品店', note: '髮箍、發光玩具' },
+          { name: '發現禮品', note: '日用品、頭飾' }
+        ]
+      },
+      'lost-river-delta': {
+        name: '失落河三角洲',
+        en: 'Lost River Delta',
+        desc: '中美洲熱帶遺跡區，兩大刺激設施支援 Single Rider，並有熱門室內飛機庫舞台秀。',
+        rides: [
+          { name: '印第安納瓊斯®冒險旅程：水晶骷髏頭魔宮', time: '約 3 分鐘', note: '高速越野車（支援 Single Rider）', dpa: 1500 },
+          { name: '憤怒雙神（Raging Spirits）', time: '約 1 分 30 秒', note: '360 度垂直迴旋雲霄飛車（支援 Single Rider）', dpa: 1500 },
+          { name: '迪士尼海洋渡輪航線（失落河三角洲站）', time: '約 6 分鐘', note: '往地中海港灣' }
+        ],
+        shows: [
+          { name: 'Dreams Take Flight', time: '11:00 / 12:25 / 13:50 / 15:55 / 17:20', note: '飛機庫舞台（室內）・約 25 分鐘', badge: 'EP / DPA' }
+        ],
+        restaurants: [
+          { name: '猶加敦基地營燒烤', feature: '煙燻烤肉拼盤、火雞腿、三眼怪麻糬', method: '櫃檯 / 行動點餐' },
+          { name: '米格勒黃金國快餐中心', feature: '辣味煙燻雞腿、豬肉飯捲', method: '櫃檯 / 行動點餐' },
+          { name: '失落河小廚', feature: '辣燻雞腿、啤酒', method: '外帶' },
+          { name: '探險隊小吃', feature: '猶加敦香腸堡', method: '外帶' },
+          { name: '熱帶風味小吃站', feature: '冰棒、冷飲', method: '外帶' }
+        ],
+        shops: [
+          { name: '失落河探險用品', note: '達菲＆好友等商品', sp: true },
+          { name: '崗哨商人', note: '髮箍、發光玩具' }
+        ]
+      },
+      'arabian-coast': {
+        name: '阿拉伯海岸',
+        en: 'Arabian Coast',
+        desc: '《阿拉丁》異國風情港區，拍照極美且設施排隊壓力相對低。',
+        rides: [
+          { name: '辛巴達傳奇之旅', time: '約 10 分鐘', note: '室內乘船音樂故事（幾乎免排隊）' },
+          { name: '神燈劇場', time: '約 23 分鐘', note: '3D 影像＋真人魔術劇場' },
+          { name: '茉莉公主的飛天魔毯', time: '約 1 分 30 秒', note: '旋轉飛毯' },
+          { name: '沙漠商隊旋轉木馬', time: '約 2 分 30 秒', note: '雙層旋轉木馬' }
+        ],
+        shows: [],
+        restaurants: [
+          { name: '凱茲堡餐飲廣場', feature: '印度咖哩、烤餅', method: '櫃檯 / 行動點餐' },
+          { name: '蘇丹綠洲', feature: '蒸包點心、聖代', method: '外帶' },
+          { name: '芝麻開門', feature: '吉拿棒', method: '外帶' }
+        ],
+        shops: [
+          { name: '阿古拉巴市場', note: '《阿拉丁》周邊、個人化玻璃製品', sp: true },
+          { name: '阿布市集', note: '付費小遊戲（擲球/滾球）', sp: true }
+        ]
+      },
+      'mermaid-lagoon': {
+        name: '美人魚礁湖',
+        en: 'Mermaid Lagoon',
+        desc: '《小美人魚》海底王國，大半設施都在室內，避寒避雨好去處，並設有扭蛋機。',
+        rides: [
+          { name: '小胖的飛魚雲霄飛車', time: '約 1 分鐘', note: '戶外小型雲霄飛車', height: '身高 90 cm 以上' },
+          { name: '史卡托的寄居蟹', time: '約 1 分 30 秒', note: '戶外旋轉圓盤車' },
+          { name: '河豚氣球競賽', time: '約 1 分 30 秒', note: '室內旋轉熱氣球' },
+          { name: '跳躍水母', time: '約 1 分鐘', note: '室內垂直升降' },
+          { name: '旋轉海藻杯', time: '約 1 分 30 秒', note: '室內旋轉咖啡杯' },
+          { name: '艾莉兒遊樂場', time: '自由參觀', note: '室內兒童探索區' },
+          { name: '美人魚礁湖劇場', time: '約 14 分鐘', note: '', paused: '長期暫停演出中' }
+        ],
+        shows: [],
+        restaurants: [
+          { name: '賽巴斯丁加力騷廚房', feature: '扇貝奶油可樂餅堡、海鮮披薩餃', method: '櫃檯 / 行動點餐' }
+        ],
+        shops: [
+          { name: '睡鯨商店', note: '艾莉兒周邊、糖果、剪影畫', sp: true },
+          { name: '美人魚珍寶（扭蛋玩具）', note: '2026 聖誕精靈＆25 週年限定扭蛋（約 ¥500/次）', sp: true, gacha: true },
+          { name: '美人魚珍寶（一般商品）', note: '玩偶、玩具' },
+          { name: '美人魚之吻服飾', note: '嬰幼兒服飾與用品' },
+          { name: '奇妙海灣', note: '髮箍、發光玩具' }
+        ]
+      },
+      'mysterious-island': {
+        name: '神秘島',
+        en: 'Mysterious Island',
+        desc: '位於園區中央普羅米修斯火山內部，必吃煎餃熱狗堡與必玩地心探險。',
+        rides: [
+          { name: '地心探險之旅', time: '約 3 分鐘', note: '地底列車＋高速衝刺', dpa: 2000 },
+          { name: '海底兩萬哩', time: '約 5 分鐘', note: '室內小型潛艇' }
+        ],
+        shows: [],
+        restaurants: [
+          { name: '火山餐廳', feature: '中式料理、炒飯、拉麵', method: '自助取餐' },
+          { name: '鸚鵡螺號小廚', feature: '煎餃熱狗堡 Gyoza Dog', method: '櫃檯 / 行動點餐' },
+          { name: '清涼補給站', feature: '鹹味馬鈴薯吉拿棒', method: '外帶' }
+        ],
+        shops: [
+          { name: '鸚鵡螺號禮品', note: '髮箍等周邊' }
+        ]
+      },
+      'fantasy-springs': {
+        name: '夢幻泉鄉',
+        en: 'Fantasy Springs（NEW 新園區）',
+        desc: '已全面開放免抽票自由進出！集結冰雪王國、樂佩公主森林、小飛俠夢幻島三大電影世界。',
+        rides: [
+          { name: '安娜與艾莎的冰雪之旅', time: '約 6 分 30 秒', note: '乘船故事（首選必搶）', dpa: 2500 },
+          { name: '樂佩公主天燈盛會', time: '約 5 分鐘', note: '浪漫乘船體驗', dpa: 2000 },
+          { name: '小飛俠夢幻島歷險記', time: '約 6 分鐘', note: '3D 動態飛行冒險', height: '身高 102 cm 以上', dpa: 2000 },
+          { name: '奇妙仙子妙妙小車', time: '約 2 分鐘', note: '旋轉小車（無 DPA，僅現場排隊）' }
+        ],
+        shows: [],
+        restaurants: [
+          { name: '艾倫戴爾皇家宴會廳', feature: '北歐風套餐', method: '強制 App 行動點餐' },
+          { name: '醜小鴨小館', feature: '鴨肉 / 炸蝦漢堡', method: '強制 App 行動點餐' },
+          { name: '瞭望臺野餐屋', feature: '炸雞與炸蝦野餐盒', method: '強制 App 行動點餐' },
+          { name: '奧肯好食', feature: '奧肯小麵包', method: '現場排隊' }
+        ],
+        shops: [
+          { name: '夢幻泉鄉禮品', note: '園區內最大商店（三大電影周邊）', sp: true },
+          { name: '泉鄉珍寶', note: '日用品、頭飾' }
+        ]
+      }
+    };
+
+    const TIMELINE_SHOWS = [
+      { id: 'sjc-1', time: '10:35', title: 'Sparkling Jubilee Celebration（第 1 場）', place: '地中海港灣', duration: '約 15 分鐘', badge: '自由觀賞', desc: '25 週年日間港灣慶典，米奇與朋友換上週年藍禮服搭船出場。', color: 'sky' },
+      { id: 'dtf-1', time: '11:00', title: 'Dreams Take Flight（第 1 場）', place: '失落河三角洲・飛機庫舞台（室內）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '飛機工廠主題歌舞大秀，室內避寒首選。', color: 'emerald' },
+      { id: 'dcg-1', time: '11:40', title: 'Disney Christmas Greeting（第 1 場）', place: '地中海港灣', duration: '約 15 分鐘', badge: '自由觀賞', desc: '12/25 前限定聖誕水上迎賓秀。', color: 'rose' },
+      { id: 'dtf-2', time: '12:25', title: 'Dreams Take Flight（第 2 場）', place: '失落河三角洲・飛機庫舞台（室內）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '飛機工廠主題歌舞大秀，室內避寒首選。', color: 'emerald' },
+      { id: 'dtg-1', time: '12:50', title: 'Dance the Globe!（第 1 場）', place: '美國海濱・水濱公園（戶外）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '世界各國舞蹈音樂舞台秀，白天場細節更清楚。', color: 'amber' },
+      { id: 'dtf-3', time: '13:50', title: 'Dreams Take Flight（第 3 場）', place: '失落河三角洲・飛機庫舞台（室內）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '飛機工廠主題歌舞大秀，室內避寒首選。', color: 'emerald' },
+      { id: 'sjc-2', time: '14:00', title: 'Sparkling Jubilee Celebration（第 2 場）', place: '地中海港灣', duration: '約 15 分鐘', badge: '自由觀賞', desc: '25 週年日間港灣慶典。', color: 'sky' },
+      { id: 'dtg-2', time: '14:35', title: 'Dance the Globe!（第 2 場）', place: '美國海濱・水濱公園（戶外）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '世界各國舞蹈音樂舞台秀。', color: 'amber' },
+      { id: 'dcg-2', time: '15:15', title: 'Disney Christmas Greeting（第 2 場）', place: '地中海港灣', duration: '約 15 分鐘', badge: '自由觀賞', desc: '12/25 前限定聖誕水上迎賓秀。', color: 'rose' },
+      { id: 'dtf-4', time: '15:55', title: 'Dreams Take Flight（第 4 場）', place: '失落河三角洲・飛機庫舞台（室內）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '飛機工廠主題歌舞大秀。', color: 'emerald' },
+      { id: 'dtg-3', time: '16:55', title: 'Dance the Globe!（第 3 場）', place: '美國海濱・水濱公園（戶外）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '世界各國舞蹈音樂舞台秀（傍晚需注意保暖）。', color: 'amber' },
+      { id: 'dtf-5', time: '17:20', title: 'Dreams Take Flight（第 5 場）', place: '失落河三角洲・飛機庫舞台（室內）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '當日最終場，適合傍晚進去吹暖氣看秀。', color: 'emerald' },
+      { id: 'dtg-4', time: '18:40', title: 'Dance the Globe!（第 4 場）', place: '美國海濱・水濱公園（戶外）', duration: '約 25 分鐘', badge: 'EP / DPA', desc: '當日最終場。', color: 'amber' },
+      { id: 'believe', time: '19:30', title: 'Believe! Sea of Dreams（壓軸必看）', place: '地中海港灣', duration: '約 30 分鐘', badge: '自由 / DPA ¥2,500', desc: '大型水舞光雕雷射火焰秀（無 EP 免費抽選）。', color: 'indigo' },
+      { id: 'sjn-1', time: '20:15', title: 'Sparkling Jubilee Night（第 1 場）', place: '地中海港灣（飯店外牆）', duration: '環境演出', badge: '自由觀賞', desc: '25 週年夜間光雕投影。', color: 'sky' },
+      { id: 'fireworks', time: '20:30', title: 'Starbright Christmas（煙火）', place: '全園上空', duration: '約 5 分鐘', badge: '視天候施放', desc: '聖誕限定高空煙火秀，風大可能停飛。', color: 'rose' },
+      { id: 'sjn-2', time: '20:55', title: 'Sparkling Jubilee Night（第 2 場）', place: '地中海港灣（飯店外牆）', duration: '環境演出', badge: '自由觀賞', desc: '閉園前最後一場光雕投影。', color: 'sky' },
+      { id: 'duffy', time: '依預約', title: '達菲與好友 Wonderful Friendship 餐秀', place: '美國海濱・鱈魚岬錦標美食', duration: '約 75 分鐘', badge: '事前完全預約制', desc: '邊吃套餐邊看 7 隻達菲全員同台演出。', color: 'amber' }
+    ];
+
+    // ==================== 狀態管理 ====================
+    let activePortId = 'mediterranean-harbor';
+    let activeSubtab = 'rides';
+    let activeFilter = 'all';
+    let zoomScale = 1;
+    let savedShows = JSON.parse(localStorage.getItem('tds_1221_saved_shows') || '[]');
+
+    // ==================== 初始化 ====================
+    function init() {
+      renderQuickPills();
+      selectPort(activePortId, false);
+      renderTimeline();
+      bindEvents();
+    }
+
+    // 渲染地圖下方快速海港按鈕
+    function renderQuickPills() {
+      const container = document.getElementById('quick-port-pills');
+      container.innerHTML = Object.entries(PARK_DATA).map(([id, p]) => `
+        <button data-quick-port="${id}" class="quick-pill px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${id === activePortId ? 'bg-jubilee-navy text-white border-jubilee-navy' : 'bg-white text-slate-700 border-slate-200 hover:border-jubilee-blue'}">
+          ${p.name}
+        </button>
+      `).join('');
+    }
+
+    // 選擇海港並更新 SVG 高亮與右側面板
+    function selectPort(portId, openDrawerOnMobile = true) {
+      activePortId = portId;
+      const data = PARK_DATA[portId];
+
+      // SVG 高亮切換
+      document.querySelectorAll('.port-zone').forEach(z => {
+        z.classList.toggle('active-port', z.dataset.port === portId);
+      });
+
+      // 快速按鈕樣式更新
+      document.querySelectorAll('.quick-pill').forEach(btn => {
+        const isActive = btn.dataset.quickPort === portId;
+        btn.className = `quick-pill px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${isActive ? 'bg-jubilee-navy text-white border-jubilee-navy shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-jubilee-blue'}`;
+      });
+
+      // 面板標題更新
+      document.getElementById('panel-en-name').textContent = data.en;
+      document.getElementById('panel-title').textContent = data.name;
+      document.getElementById('panel-desc').textContent = data.desc;
+
+      // 更新子標籤計數與內容
+      updateSubtabUI();
+      renderPanelContent();
+
+      if (openDrawerOnMobile && window.innerWidth < 1024) {
+        openDrawer();
+      }
+    }
+
+    function updateSubtabUI() {
+      const data = PARK_DATA[activePortId];
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const tab = btn.dataset.subtab;
+        const count = data[tab].length;
+        const labels = { rides: '遊樂設施', shows: '表演', restaurants: '餐廳', shops: '商店 / 扭蛋' };
+        btn.textContent = `${labels[tab]} (${count})`;
+        if (tab === activeSubtab) {
+          btn.className = 'subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-jubilee-blue text-jubilee-navy bg-white whitespace-nowrap';
+        } else {
+          btn.className = 'subtab-btn px-3 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap';
+        }
+      });
+    }
+
+    function renderPanelContent() {
+      const data = PARK_DATA[activePortId];
+      const container = document.getElementById('panel-content');
+      let items = data[activeSubtab] || [];
+
+      if (activeFilter === 'dpa' && activeSubtab === 'rides') {
+        items = items.filter(i => i.dpa);
+      } else if (activeFilter === 'sp' && activeSubtab === 'shops') {
+        items = items.filter(i => i.sp);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-slate-400 text-xs">
+            <div class="text-2xl mb-1.5">🌊</div>
+            此海港在目前分類 / 篩選條件下無項目
+          </div>`;
+        return;
+      }
+
+      if (activeSubtab === 'rides') {
+        container.innerHTML = items.map(r => `
+          <div class="p-3.5 rounded-xl border ${r.closed ? 'bg-rose-50/70 border-rose-200' : r.paused ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-white border-slate-200 hover:border-jubilee-cyan'} transition shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm text-jubilee-deep leading-snug">${r.name}</h4>
+              ${r.dpa ? `<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">DPA ¥${r.dpa.toLocaleString()}</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-600">
+              <span>⏱ ${r.time}</span>
+              ${r.height ? `<span>📏 ${r.height}</span>` : ''}
+            </div>
+            ${r.note ? `<p class="text-xs text-slate-500 mt-1">${r.note}</p>` : ''}
+            ${r.closed ? `<div class="mt-1.5 text-xs font-bold text-rose-600">🔧 ${r.closed}</div>` : ''}
+            ${r.paused ? `<div class="mt-1.5 text-xs font-bold text-slate-500">⏸ ${r.paused}</div>` : ''}
+          </div>
+        `).join('');
+      } else if (activeSubtab === 'shows') {
+        container.innerHTML = items.map(s => `
+          <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm text-jubilee-deep">${s.name}</h4>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-jubilee-navy text-white">${s.badge}</span>
+            </div>
+            <div class="text-xs font-bold text-indigo-700 mt-1">🕐 ${s.time}</div>
+            <p class="text-xs text-slate-600 mt-1">${s.note}</p>
+          </div>
+        `).join('');
+      } else if (activeSubtab === 'restaurants') {
+        container.innerHTML = items.map(rest => {
+          const isPS = rest.method.includes('PS') || rest.method.includes('預約');
+          const isMobileForce = rest.method.includes('強制');
+          const badgeClass = isMobileForce
+            ? 'bg-rose-100 text-rose-700 border-rose-300'
+            : isPS
+            ? 'bg-amber-100 text-amber-800 border-amber-300'
+            : 'bg-sky-50 text-sky-800 border-sky-200';
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-jubilee-cyan transition shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-sm text-jubilee-deep">${rest.name}</h4>
+                <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${rest.method}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">🍽 ${rest.feature}</p>
+            </div>
+          `;
+        }).join('');
+      } else if (activeSubtab === 'shops') {
+        container.innerHTML = items.map(sh => `
+          <div class="p-3.5 rounded-xl border ${sh.gacha ? 'border-rose-300 bg-rose-50/50' : 'border-slate-200 bg-white'} shadow-sm">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <h4 class="font-bold text-sm text-jubilee-deep flex items-center gap-1.5">
+                ${sh.gacha ? '🥚' : '🛍️'} ${sh.name}
+              </h4>
+              <div class="flex items-center gap-1">
+                ${sh.gacha ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">限定扭蛋</span>` : ''}
+                ${sh.sp ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">可能需 SP</span>` : ''}
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">${sh.note}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 篩選按鈕影響地圖高亮與面板子分頁
+    function applyMapFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.map-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === filter;
+        if (isActive) {
+          btn.classList.remove('bg-white/10', 'text-sky-100');
+          btn.classList.add('bg-jubilee-cyan', 'text-white', 'shadow');
+        } else {
+          btn.classList.remove('bg-jubilee-cyan', 'text-white', 'shadow');
+          btn.classList.add('bg-white/10');
+          if (!btn.dataset.filter.match(/dpa|sp/)) btn.classList.add('text-sky-100');
+        }
+      });
+
+      // 自動切換面板子分頁
+      if (filter === 'rides' || filter === 'dpa') activeSubtab = 'rides';
+      else if (filter === 'shows') activeSubtab = 'shows';
+      else if (filter === 'restaurants') activeSubtab = 'restaurants';
+      else if (filter === 'shops' || filter === 'sp') activeSubtab = 'shops';
+
+      // 地圖區域 dimmed 提示
+      document.querySelectorAll('.port-zone').forEach(zone => {
+        const p = PARK_DATA[zone.dataset.port];
+        let match = true;
+        if (filter === 'shows') match = p.shows.length > 0;
+        else if (filter === 'dpa') match = p.rides.some(r => r.dpa) || p.shows.some(s => s.badge.includes('DPA'));
+        else if (filter === 'sp') match = p.shops.some(s => s.sp);
+        zone.classList.toggle('dimmed', !match);
+      });
+
+      updateSubtabUI();
+      renderPanelContent();
+    }
+
+    // 渲染 12/21 表演時間軸
+    function renderTimeline() {
+      const container = document.getElementById('timeline-list');
+      const countEl = document.getElementById('saved-show-count');
+      countEl.textContent = `已標記 ${savedShows.length} 場`;
+
+      container.innerHTML = TIMELINE_SHOWS.map(s => {
+        const saved = savedShows.includes(s.id);
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-2xl border ${saved ? 'border-jubilee-gold bg-amber-50/50' : 'border-slate-200 bg-white'} shadow-sm transition">
+            <div class="sm:w-20 shrink-0">
+              <div class="text-base font-black text-jubilee-deep">${s.time}</div>
+              <div class="text-[10px] font-semibold text-slate-500">${s.duration}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="font-bold text-sm text-jubilee-deep">${s.title}</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-jubilee-light text-jubilee-navy border border-jubilee-cyan/30">${s.badge}</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">📍 ${s.place}</div>
+              <p class="text-xs text-slate-600 mt-1">${s.desc}</p>
+            </div>
+            <button data-toggle-show="${s.id}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${saved ? 'bg-jubilee-gold text-jubilee-deep border-jubilee-gold' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+              ${saved ? '★ 已想去' : '☆ 想去'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 跨區即時搜尋
+    function handleSearch(query) {
+      const resultsBox = document.getElementById('search-results');
+      const clearBtn = document.getElementById('clear-search');
+      const q = query.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      if (!q) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      const matches = [];
+      Object.entries(PARK_DATA).forEach(([portId, port]) => {
+        ['rides', 'shows', 'restaurants', 'shops'].forEach(cat => {
+          const catLabel = { rides: '設施', shows: '表演', restaurants: '餐廳', shops: '商店' }[cat];
+          port[cat].forEach(item => {
+            const haystack = `${item.name} ${item.note || ''} ${item.feature || ''} ${port.name}`.toLowerCase();
+            if (haystack.includes(q)) {
+              matches.push({ portId, portName: port.name, cat, catLabel, name: item.name, sub: item.time || item.feature || item.note || '' });
+            }
+          });
+        });
+      });
+
+      resultsBox.classList.remove('hidden');
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">找不到符合「${query}」的項目</div>`;
+        return;
+      }
+
+      resultsBox.innerHTML = matches.slice(0, 18).map(m => `
+        <button data-goto-port="${m.portId}" data-goto-cat="${m.cat}" class="w-full text-left px-3.5 py-2.5 hover:bg-sky-50 transition flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-jubilee-deep">${m.name}</div>
+            <div class="text-[10px] text-slate-500">${m.portName}・${m.sub}</div>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${m.catLabel}</span>
+        </button>
+      `).join('');
+    }
+
+    // 手機版抽屜開關
+    function openDrawer() {
+      const d = document.getElementById('detail-drawer');
+      const b = document.getElementById('drawer-backdrop');
+      d.classList.remove('drawer-closed');
+      d.classList.add('drawer-open');
+      b.classList.remove('hidden');
+    }
+    function closeDrawer() {
+      const d = document.getElementById('detail-drawer');
+      const b = document.getElementById('drawer-backdrop');
+      d.classList.remove('drawer-open');
+      d.classList.add('drawer-closed');
+      b.classList.add('hidden');
+    }
+
+    // 綁定所有互動事件
+    function bindEvents() {
+      // 主分頁切換
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.main-tab-btn').forEach(b => {
+            b.className = 'main-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-white/10 text-sky-100 hover:bg-white/20';
+          });
+          btn.className = 'main-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-jubilee-gold text-jubilee-deep shadow';
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        });
+      });
+
+      // SVG 海港點擊
+      document.querySelectorAll('.port-zone').forEach(zone => {
+        zone.addEventListener('click', () => selectPort(zone.dataset.port, true));
+      });
+
+      // 快速海港按鈕
+      document.getElementById('quick-port-pills').addEventListener('click', e => {
+        const btn = e.target.closest('.quick-pill');
+        if (btn) selectPort(btn.dataset.quickPort, true);
+      });
+
+      // 面板子標籤切換
+      document.getElementById('panel-subtabs').addEventListener('click', e => {
+        const btn = e.target.closest('.subtab-btn');
+        if (!btn) return;
+        activeSubtab = btn.dataset.subtab;
+        updateSubtabUI();
+        renderPanelContent();
+      });
+
+      // 地圖篩選按鈕
+      document.querySelectorAll('.map-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyMapFilter(btn.dataset.filter));
+      });
+
+      // 縮放控制
+      const svg = document.getElementById('park-svg');
+      const updateZoom = () => { svg.style.transform = `scale(${zoomScale})`; };
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        zoomScale = Math.min(2.1, +(zoomScale + 0.2).toFixed(2));
+        updateZoom();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        zoomScale = Math.max(0.85, +(zoomScale - 0.2).toFixed(2));
+        updateZoom();
+      });
+      document.getElementById('zoom-reset').addEventListener('click', () => {
+        zoomScale = 1;
+        updateZoom();
+      });
+
+      // 手機抽屜關閉
+      document.getElementById('close-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-handle').addEventListener('click', closeDrawer);
+
+      // 表演時間軸「想去」勾選
+      document.getElementById('timeline-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-toggle-show]');
+        if (!btn) return;
+        const id = btn.dataset.toggleShow;
+        if (savedShows.includes(id)) {
+          savedShows = savedShows.filter(x => x !== id);
+        } else {
+          savedShows.push(id);
+        }
+        localStorage.setItem('tds_1221_saved_shows', JSON.stringify(savedShows));
+        renderTimeline();
+      });
+
+      // 搜尋框
+      const searchInput = document.getElementById('global-search');
+      searchInput.addEventListener('input', e => handleSearch(e.target.value));
+      document.getElementById('clear-search').addEventListener('click', () => {
+        searchInput.value = '';
+        handleSearch('');
+      });
+      document.getElementById('search-results').addEventListener('click', e => {
+        const btn = e.target.closest('[data-goto-port]');
+        if (!btn) return;
+        // 切回地圖分頁
+        document.querySelector('[data-tab="map"]').click();
+        activeSubtab = btn.dataset.gotoCat;
+        selectPort(btn.dataset.gotoPort, true);
+        document.getElementById('search-results').classList.add('hidden');
+      });
+
+      // 點擊外部關閉搜尋結果
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) {
+          document.getElementById('search-results').classList.add('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+```
