@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -1236,6 +1236,7 @@
       if (matched) {
         currentTab = matched.id;
         renderTripWorkspace();
+        syncHashFromState();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -1354,7 +1355,130 @@
       document.getElementById('archive-view').classList.add('hidden');
       document.getElementById('workspace-view').classList.remove('hidden');
       renderTripWorkspace();
+      syncHashFromState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 標籤快速直達指定分頁
+    function getTagTargetTab(tripId, tagText) {
+      if (tripId !== 'tokyo-winter-2026') return null;
+      if (tagText.includes('迪士尼')) return 'day3';
+      return null;
+    }
+
+    function enterTripToTab(tripId, tabId) {
+      activeTripId = tripId;
+      currentTab = tabId || 'overview';
+      document.getElementById('archive-view').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+      renderTripWorkspace();
+      syncHashFromState();
+      if (tabId === 'day3') {
+        showToast('已直達 Day 3 · 東京迪士尼海洋');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitTripToArchive() {
+      activeTripId = null;
+      document.getElementById('workspace-view').classList.add('hidden');
+      document.getElementById('archive-view').classList.remove('hidden');
+      renderArchiveHome();
+      syncHashFromState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7.8 網址 Hash 路由同步 (支援 #tokyo/day3/shows 等直達網址)
+    // =========================================================================
+    function getShortTripKey(tripId) {
+      return tripId === 'tokyo-winter-2026' ? 'tokyo' : tripId;
+    }
+
+    function resolveTripIdFromKey(key) {
+      if (!key) return null;
+      if (key === 'tokyo' || key === 'tokyo-winter-2026') return 'tokyo-winter-2026';
+      const found = getAllTrips().find(t => t.id === key);
+      return found ? found.id : null;
+    }
+
+    function syncHashFromState() {
+      if (!activeTripId) {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        return;
+      }
+      const tripKey = getShortTripKey(activeTripId);
+      let nextHash = `#${tripKey}/${currentTab}`;
+      if (activeTripId === 'tokyo-winter-2026' && currentTab === 'day3') {
+        nextHash = `#tokyo/day3/${day3SubTab || 'shows'}`;
+      }
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+    }
+
+    function applyHashRoute() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash || rawHash === 'home') {
+        if (activeTripId !== null) {
+          activeTripId = null;
+          document.getElementById('workspace-view').classList.add('hidden');
+          document.getElementById('archive-view').classList.remove('hidden');
+        }
+        renderArchiveHome();
+        return;
+      }
+
+      const parts = rawHash.split('/').filter(Boolean);
+      const targetTripId = resolveTripIdFromKey(parts[0]);
+      if (!targetTripId) {
+        renderArchiveHome();
+        return;
+      }
+
+      activeTripId = targetTripId;
+      const trip = getActiveTrip();
+      const rawTab = (parts[1] || 'overview').toLowerCase();
+      const rawSubTab = (parts[2] || '').toLowerCase();
+
+      const validDay = trip.days.find(d => d.id.toLowerCase() === rawTab);
+      if (rawTab === 'overview' || rawTab === 'packing' || rawTab === 'subway') {
+        currentTab = rawTab;
+      } else if (validDay) {
+        currentTab = validDay.id;
+      } else {
+        currentTab = 'overview';
+      }
+
+      if (activeTripId === 'tokyo-winter-2026' && currentTab === 'day3') {
+        if (rawSubTab === 'shows' || rawSubTab === 'rides' || rawSubTab === 'dining') {
+          day3SubTab = rawSubTab;
+        } else {
+          day3SubTab = 'shows';
+        }
+      }
+
+      document.getElementById('archive-view').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+      renderTripWorkspace();
+    }
+
+    // =========================================================================
+    // 8. 旅程工作區主渲染 (導覽列 + 分頁內容)
+    // =========================================================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      renderTripWorkspace();
+      syncHashFromState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDay3SubTab(subTab) {
+      day3SubTab = subTab;
+      renderTripWorkspace();
+      syncHashFromState();
     }
 
     // 標籤快速直達指定分頁
@@ -2607,11 +2731,19 @@
     // =========================================================================
     // 14. 應用程式啟動初始化
     // =========================================================================
+    window.addEventListener('hashchange', () => {
+      applyHashRoute();
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       updateTokyoClocks();
       setInterval(updateTokyoClocks, 1000);
-      renderArchiveHome();
+      if (window.location.hash) {
+        applyHashRoute();
+      } else {
+        renderArchiveHome();
+      }
     });
   </script>
 </body>
